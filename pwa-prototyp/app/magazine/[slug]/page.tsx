@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
-import {getMagazineIssues} from '@/lib/sanity'
+import {getMagazineIssues, ISSUE_ID} from '@/lib/sanity'
 import {imgSetCrop} from '@/lib/image'
 import {BRAND_LOGOS} from '@/lib/brandLogos'
 
@@ -47,31 +47,36 @@ export default async function Page({params}: {params: Promise<{slug: string}>}) 
           const cover = iss.coverImage?.asset
             ? imgSetCrop(iss.coverImage, 1200, 1500, '(max-width: 720px) 90vw, 380px')
             : null
+          // Klickbar ist NUR die Ausgabe, die der Kiosk unter `/` tatsächlich zeigt
+          // (ISSUE_ID) — andere befüllte Ausgaben (z. B. issue-lasttest) würden sonst
+          // irreführend auch in die #042 springen (Tim, 15.07.).
+          const readable = iss._id === ISSUE_ID && iss.articleCount > 0
           const inner = (
             <>
               <div className="issue-card-cover">
                 {cover ? <img {...cover} alt="" /> : <div className="issue-card-empty" />}
                 <span className="issue-card-num">#{String(iss.number).padStart(3, '0')}</span>
+                {!readable && <span className="issue-card-soon">Bald verfügbar</span>}
               </div>
               <div className="issue-card-body">
                 {dateLabel(iss.publishDate) && (
                   <div className="issue-card-date">{dateLabel(iss.publishDate)}</div>
                 )}
                 <div className="issue-card-title">{iss.title}</div>
-                {iss.articleCount > 0 && (
-                  <div className="issue-card-count">{iss.articleCount} Artikel</div>
+                {readable && (
+                  <div className="issue-card-count">{iss.articleCount} Artikel · Jetzt lesen</div>
                 )}
               </div>
             </>
           )
           // Platzhalter-Ausgaben ohne Artikel sind (noch) nicht lesbar → keine Verlinkung
           // (würde sonst irreführend in den Kiosk der aktuellen Ausgabe springen).
-          return iss.articleCount > 0 ? (
+          return readable ? (
             <Link key={iss.number} href="/" className="issue-card">
               {inner}
             </Link>
           ) : (
-            <div key={iss.number} className="issue-card">
+            <div key={iss.number} className="issue-card is-soon">
               {inner}
             </div>
           )

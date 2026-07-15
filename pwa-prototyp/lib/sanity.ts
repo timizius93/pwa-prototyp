@@ -215,7 +215,7 @@ const MAGAZINE_ISSUES_QUERY = `*[_type=="magazine" && slug.current==$slug][0]{
   primaryColor,
   logo,
   "issues": *[_type=="issue" && magazine._ref==^._id] | order(number desc){
-    number, "title": title.de, coverImage, publishDate,
+    _id, number, "title": title.de, coverImage, publishDate,
     "articleCount": count(*[_type in ["articleEditorial","article"] && issue._ref==^._id])
   }
 }`

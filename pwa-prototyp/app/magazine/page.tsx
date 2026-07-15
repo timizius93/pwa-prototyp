@@ -38,7 +38,11 @@ export default async function Page() {
           const negLogo = BRAND_LOGOS[brand.slug]?.neg
           const logoClass = `shelf-tile-logo${BRAND_LOGOS[brand.slug]?.stacked ? ' is-stacked' : ''}`
 
-          if (!mag) {
+          // Ohne lesbare Ausgabe (latestIssue filtert auf Ausgaben MIT Artikeln) ist ein
+          // Magazin-Dokument in Sanity nur ein Platzhalter → gleiche „Bald"-Kachel wie
+          // Magazine, die noch gar nicht existieren (sonst: leere dunkle Kachel, Logo
+          // rutscht ohne Cover/Pill unten links hin).
+          if (!mag?.latestIssue) {
             return (
               <div key={brand.slug} className="shelf-tile is-soon" aria-disabled="true">
                 <div className="shelf-tile-inner">

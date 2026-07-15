@@ -1534,8 +1534,8 @@ a[x-apple-data-detectors] {
 /* AD-Karte im Kiosk: identisches Layout zur Artikel-Card, aber mit
    dezenter Tönung + AD-Badge oben rechts auf dem Thumb. */
 .card--ad .card-thumb { background: #1a1a1d; position: relative; }
-/* Anzeigen = designte Ganzseiten: vollständig zeigen (kein Crop), dunkler Letterbox-Rahmen. */
-.card--ad .card-thumb img { object-fit: contain; }
+/* Thumb wird wie bei Artikel-Karten ge-croppt (object-fit: cover aus der Basis-Regel) —
+   der frühere `contain`-Letterbox-Rahmen wirkte wie schwarze Balken (Tim, 15.07.). */
 .card-ad-badge {
   position: absolute;
   top: 10px;
@@ -2656,6 +2656,29 @@ a[x-apple-data-detectors] {
 }
 .issue-card-title { font-size: 1.2rem; font-weight: 700; line-height: 1.2; margin-top: 6px; }
 .issue-card-count { color: var(--muted); font-size: 14px; margin-top: 4px; }
+/* Nicht lesbare Platzhalter-Ausgaben: Cover gedimmt + „Bald verfügbar"-Pill,
+   damit klar ist, dass nur die befüllte Ausgabe klickbar ist (Tim, 15.07.). */
+.issue-card.is-soon { cursor: default; }
+.issue-card.is-soon .issue-card-cover img {
+  opacity: 0.45;
+  filter: grayscale(0.35);
+}
+.issue-card.is-soon .issue-card-body { opacity: 0.55; }
+.issue-card-soon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(16, 16, 20, 0.72);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
 .issues-hint {
   text-align: center;
   color: var(--muted);

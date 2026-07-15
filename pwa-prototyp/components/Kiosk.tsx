@@ -1,19 +1,19 @@
 import Link from 'next/link'
-import {imgUrl, imgSet, imgSetCrop} from '@/lib/image'
+import {imgUrl, imgSetCrop} from '@/lib/image'
 import type {Lang} from '@/lib/sanity'
 import {ui} from '@/lib/ui-strings'
 import {AD_POSTERS} from './ads/registry'
 import {OfflineSaver} from './OfflineSaver'
-import {LangToggle} from './LangToggle'
 
 function thumb(src: any) {
   return imgSetCrop(src, 900, 600, '(max-width: 720px) 50vw, 320px')
 }
 
-// Anzeigen sind designte Ganzseiten — nicht beschneiden, sondern im natürlichen
-// Seitenverhältnis liefern (Karte zeigt sie per CSS `contain` mit dunklem Rahmen).
+// Anzeigen-Vorschau: gleicher 3:2-Crop wie Artikel-Karten — `contain` mit dunklem
+// Rahmen wirkte in der Übersicht wie schwarze Balken (Tim, 15.07.). Die ganze
+// Anzeige sieht man eh erst im Vollbild-Panel.
 function adThumb(src: any) {
-  return imgSet(src, '(max-width: 720px) 50vw, 320px', 1000)
+  return imgSetCrop(src, 900, 600, '(max-width: 720px) 50vw, 320px')
 }
 
 export function Kiosk({data, lang = 'de'}: {data: any; lang?: Lang}) {
@@ -39,10 +39,11 @@ export function Kiosk({data, lang = 'de'}: {data: any; lang?: Lang}) {
       {cover ? (
         <header className="kiosk-cover">
           <img className="kiosk-cover-bg" {...cover} alt="" aria-hidden />
+          {/* Kein LangToggle hier: überlagerte das Magazin-Logo (Tim, 15.07.) —
+              Sprachwechsel läuft über die Artikel-Topbar */}
           <Link href="/magazine" className="kiosk-up">
             ← Magazine
           </Link>
-          <LangToggle lang={lang} variant="overlay" />
           <div className="kiosk-cover-logo">
             {logo ? <img src={logo} alt={magName} /> : <span>{magName}</span>}
           </div>
@@ -62,7 +63,6 @@ export function Kiosk({data, lang = 'de'}: {data: any; lang?: Lang}) {
           <Link href="/magazine" className="kiosk-up kiosk-up--dark">
             ← Magazine
           </Link>
-          <LangToggle lang={lang} variant="bar" />
           <div className="eyebrow">{magName}</div>
           <h1>#{data?.number} — {data?.title}</h1>
           <p className="kiosk-sub">{t.articlesInIssue(articleCount)}</p>

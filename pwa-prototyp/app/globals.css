@@ -1320,6 +1320,15 @@ a[x-apple-data-detectors] {
   letter-spacing: -0.01em;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
 }
+/* Phone: Logo-Breite begrenzen, damit die „← Magazine"-Pill rechts daneben
+   Platz hat statt das Logo zu überlappen (Tim, 15.07.). */
+@media (max-width: 720px) {
+  .kiosk-cover-logo img {
+    height: auto;
+    max-height: 30px;
+    max-width: calc(100% - 118px);
+  }
+}
 /* Fußzeile unten: Artikel-Zähler links, Ausgabe+Titel rechts */
 .kiosk-cover-foot {
   position: relative;
@@ -2985,9 +2994,10 @@ a[x-apple-data-detectors] {
 .pitch-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 50px rgba(0,168,232,0.6); }
 .pitch-cta:hover span { transform: translateX(5px); }
 
-/* Fortschritts-Punkte + Überspringen */
+/* Fortschritts-Punkte + Überspringen (safe-area: auf echten iPhones nicht
+   hinter der Home-Bar) */
 .pitch-dots {
-  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+  position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translateX(-50%);
   display: flex; gap: 9px; z-index: 3;
 }
 .pitch-dots span {
@@ -2996,7 +3006,7 @@ a[x-apple-data-detectors] {
 }
 .pitch-dots span.on { background: #fff; width: 22px; border-radius: 4px; }
 .pitch-skip {
-  position: absolute; right: 22px; bottom: 18px; z-index: 3;
+  position: absolute; right: 22px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 3;
   appearance: none; border: 0; cursor: pointer;
   background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85);
   font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
@@ -3021,7 +3031,26 @@ a[x-apple-data-detectors] {
 /* Manueller Modus: Punkte klickbar, dezenter Blätter-Hinweis */
 .pitch-dots span { cursor: pointer; }
 .pitch-hint {
-  position: absolute; left: 22px; bottom: 17px; z-index: 3;
+  position: absolute; left: 22px; bottom: calc(17px + env(safe-area-inset-bottom)); z-index: 3;
   font-size: 12px; letter-spacing: 0.04em; color: rgba(255,255,255,0.5);
   pointer-events: none;
+}
+/* Hinweis-Wortlaut je Eingabeart: Touch-Geräte kennen weder Klick noch Leertaste */
+.pitch-hint--touch { display: none; }
+@media (pointer: coarse) {
+  .pitch-hint--mouse { display: none; }
+  .pitch-hint--touch { display: inline; }
+}
+/* Phone (Tim, 15.07.): Beat-Text muss über der Kontroll-Zeile enden — ohne
+   Reserve schob sich der „Überspringen"-Button in den Text. Hinweis wandert
+   mittig ÜBER die Dots (links neben den Dots kollidierte er mit ihnen),
+   und die große Headline bekommt ein festes Maß, damit nichts anstößt. */
+@media (max-width: 720px) {
+  .pitch-beat { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .pitch-hint {
+    left: 50%; transform: translateX(-50%);
+    bottom: calc(46px + env(safe-area-inset-bottom));
+    white-space: nowrap;
+  }
+  .pitch-h1 { font-size: 34px; }
 }

@@ -208,8 +208,13 @@ export function PitchIntro() {
         ))}
       </div>
 
-      {/* manueller Hinweis nur auf dem ersten Beat */}
-      {step === 0 && <div className="pitch-hint">Klick · → · Leertaste blättert weiter</div>}
+      {/* manueller Hinweis nur auf dem ersten Beat (Wortlaut je Eingabeart via CSS) */}
+      {step === 0 && (
+        <div className="pitch-hint">
+          <span className="pitch-hint--mouse">Klick · → · Leertaste blättert weiter</span>
+          <span className="pitch-hint--touch">Tippen blättert weiter</span>
+        </div>
+      )}
 
       {/* direkt zum Schluss-Beat (Cover + „live") springen */}
       {step < last && (

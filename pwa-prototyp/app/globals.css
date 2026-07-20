@@ -619,7 +619,27 @@ a[x-apple-data-detectors] {
   from { opacity: 0; transform: translateY(10px) scale(0.97); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
-.hotspot-detail { width: 100%; height: auto; display: block; }
+/* Unsichtbarer Vorlader für die Detail-Fotos — 1×1 px statt display:none, damit der
+   Browser das Bild wirklich lädt (und der OfflineSaver die URL aus dem HTML fischt). */
+.hotspot-preload {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.hotspot-detail {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #ececec; /* Platzhalter-Fläche, solange das Foto noch dekodiert */
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+.hotspot-detail.is-loaded { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .hotspot-detail { transition: none; opacity: 1; }
+}
 .hotspot-text { padding: 14px 18px 18px; }
 .hotspot-text strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
 .hotspot-text p { font-size: 0.95rem; line-height: 1.5; color: #333; }

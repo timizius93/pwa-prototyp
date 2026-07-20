@@ -2,6 +2,7 @@
 
 import {useState} from 'react'
 import {imgUrl, imgSet} from '@/lib/image'
+import {parseImageDims} from '@/lib/geometry'
 
 // Interaktives Foto mit +-Markern. Antippen öffnet ein Overlay (Detail-Foto + Text).
 //
@@ -36,6 +37,22 @@ export function HotspotImage({block}: {block: any}) {
       <div className="hotspot-stage">
         <img className="hotspot-base" {...imgSet(block.baseImage, '100vw')} alt="" loading="lazy" />
 
+        {/* Detail-Fotos unsichtbar vorladen: Das Popup öffnet ohne Nachlade-Ruckeln, und weil
+            die URLs damit im server-gerenderten HTML stehen, nimmt der OfflineSaver sie mit —
+            Hotspot-Details sind so auch offline verfügbar (vorher: nur wenn online angesehen). */}
+        {hotspots
+          .filter((h) => h.detailImage?.asset)
+          .map((h) => (
+            <img
+              key={`preload-${h._key}`}
+              className="hotspot-preload"
+              src={img(h.detailImage, 1400)}
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+            />
+          ))}
+
         {hotspots.map((h) => (
           <button
             key={h._key}
@@ -56,7 +73,22 @@ export function HotspotImage({block}: {block: any}) {
                 ×
               </button>
               {active.detailImage?.asset && (
-                <img className="hotspot-detail" src={img(active.detailImage, 1400)} alt={active.label || ''} />
+                <img
+                  className="hotspot-detail"
+                  src={img(active.detailImage, 1400)}
+                  alt={active.label || ''}
+                  // Seitenverhältnis reservieren + erst nach dem Laden einblenden — das Popup
+                  // baut sich als Ganzes auf, statt dass das Foto den Text nachträglich verschiebt.
+                  style={(() => {
+                    const d = parseImageDims(active.detailImage)
+                    return d ? {aspectRatio: `${d.w} / ${d.h}`} : undefined
+                  })()}
+                  onLoad={(e) => e.currentTarget.classList.add('is-loaded')}
+                  onError={(e) => e.currentTarget.classList.add('is-loaded')}
+                  ref={(el) => {
+                    if (el?.complete) el.classList.add('is-loaded')
+                  }}
+                />
               )}
               {(active.label || active.detailText) && (
                 <div className="hotspot-text">

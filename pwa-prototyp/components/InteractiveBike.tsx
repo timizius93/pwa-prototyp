@@ -80,6 +80,22 @@ export function InteractiveBike({block}: {block: any}) {
       <div className="ibike-stage">
         <img className="ibike-photo" {...imgSet(block.bikePhoto, '100vw')} alt="" loading="lazy" />
 
+        {/* Detail-Fotos unsichtbar vorladen: Das Popup öffnet ohne Nachlade-Ruckeln, und weil
+            die URLs damit im server-gerenderten HTML stehen, nimmt der OfflineSaver sie mit —
+            Hotspot-Details sind so auch offline verfügbar (vorher: nur wenn online angesehen). */}
+        {hotspots
+          .filter((h: any) => h.detailImage?.asset)
+          .map((h: any) => (
+            <img
+              key={`preload-${h._key}`}
+              className="hotspot-preload"
+              src={img(h.detailImage, 1400)}
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+            />
+          ))}
+
         {effMode === 'geometry' && (
           <>
             <div className="geo-scrim ibike-fade" aria-hidden="true" />
@@ -144,6 +160,17 @@ export function InteractiveBike({block}: {block: any}) {
                   className="hotspot-detail"
                   src={img(activeHotspot.detailImage, 1400)}
                   alt={activeHotspot.label || ''}
+                  // Seitenverhältnis reservieren + erst nach dem Laden einblenden — das Popup
+                  // baut sich als Ganzes auf, statt dass das Foto den Text nachträglich verschiebt.
+                  style={(() => {
+                    const d = parseImageDims(activeHotspot.detailImage)
+                    return d ? {aspectRatio: `${d.w} / ${d.h}`} : undefined
+                  })()}
+                  onLoad={(e) => e.currentTarget.classList.add('is-loaded')}
+                  onError={(e) => e.currentTarget.classList.add('is-loaded')}
+                  ref={(el) => {
+                    if (el?.complete) el.classList.add('is-loaded')
+                  }}
                 />
               )}
               {(activeHotspot.label || activeHotspot.detailText) && (

@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+  <style>
+    body { margin: 0; font-family: Manrope, "Helvetica Neue", Helvetica, Arial, sans-serif; background: #faf6ef; color: #111111; -webkit-font-smoothing: antialiased; }
+    a { color: #111111; text-decoration: none; } a:hover { opacity: 0.8; }
+  </style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 640px; overflow: hidden; background: #faf6ef; color: #111111;">
+
+  <div style="position: absolute; left: 56px; top: 80px; width: 700px; display: flex; flex-direction: column; gap: 18px;">
+    <span style="display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #6b6259;">
+      <span style="width: 8px; height: 8px; border-radius: 100px; background: {{accent}}; display: inline-block;"></span>
+      Die App
+    </span>
+    <h2 style="margin: 0; font-size: 52px; line-height: 1.0; letter-spacing: -0.05em; font-weight: 800;">Was sie sonst noch kann.</h2>
+  </div>
+
+  <div style="position: absolute; left: 56px; right: 56px; top: 220px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;">
+    <div style="background: #ffffff; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px;">
+      <span style="width: 44px; height: 44px; border-radius: 100px; background: {{accent}}; color: #ffffff; display: flex; align-items: center; justify-content: center;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
+      </span>
+      <span style="font-size: 22px; font-weight: 800; letter-spacing: -0.03em;">Offline lesen</span>
+      <span style="font-size: 16px; line-height: 1.5; color: #4a443d;">Einmal speichern, überall lesen. Im Flieger, im Zug, im Zelt. Kein Download pro Ausgabe, du liest sofort und speicherst nur, wenn du willst.</span>
+    </div>
+    <div style="background: #ffffff; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px;">
+      <span style="width: 44px; height: 44px; border-radius: 100px; background: {{accent}}; color: #ffffff; display: flex; align-items: center; justify-content: center;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+      </span>
+      <span style="font-size: 22px; font-weight: 800; letter-spacing: -0.03em;">Zuerst hier</span>
+      <span style="font-size: 16px; line-height: 1.5; color: #4a443d;">Tests und Reportagen erscheinen im Magazin, bevor sie auf der Website stehen. Du liest sie, bevor alle sie lesen.</span>
+    </div>
+    <div style="background: #ffffff; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px;">
+      <span style="width: 44px; height: 44px; border-radius: 100px; background: {{accent}}; color: #ffffff; display: flex; align-items: center; justify-content: center;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 0 1 0 18"></path><path d="M12 3a14 14 0 0 0 0 18"></path></svg>
+      </span>
+      <span style="font-size: 22px; font-weight: 800; letter-spacing: -0.03em;">Deutsch. English.</span>
+      <span style="font-size: 16px; line-height: 1.5; color: #4a443d;">Jede Ausgabe in beiden Sprachen. Ein Tipp, und der Artikel wechselt.</span>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 56px; right: 56px; top: 512px; display: flex; justify-content: space-between; align-items: center; gap: 24px;">
+    <span style="font-size: 15px; color: #6b6259;">Kein Store · Kein Konto · Eine Adresse für Handy, Tablet und Laptop</span>
+    <span style="display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 100px; background: #f1ebe0; font-size: 14px; color: #4a443d;"><span style="font-weight: 700; color: #111111; margin-right: 6px;">Alte App?</span> Deine bisherigen Ausgaben bleiben dort. Alles Neue findest du hier.</span>
+  </div>
+</div>
+</x-dc>
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#94375B","options":["#94375B","#fa5c40","#0f766e","#111111"]},"$preview":{"width":1440,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#94375B' };
+  }
+}
+</script>
+</body>
+</html>

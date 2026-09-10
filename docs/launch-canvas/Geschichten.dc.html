@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+  <style>
+    body { margin: 0; font-family: Manrope, "Helvetica Neue", Helvetica, Arial, sans-serif; background: #faf6ef; color: #111111; -webkit-font-smoothing: antialiased; }
+    a { color: #111111; text-decoration: none; } a:hover { opacity: 0.8; }
+  </style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 900px; overflow: hidden; background: #faf6ef; color: #111111;">
+
+  <div style="position: absolute; left: 56px; top: 96px; width: 560px; display: flex; flex-direction: column; gap: 22px;">
+    <span style="display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #6b6259;">
+      <span style="width: 8px; height: 8px; border-radius: 100px; background: {{accent}}; display: inline-block;"></span>
+      Was drin ist
+    </span>
+    <h2 style="margin: 0; font-size: 58px; line-height: 1.0; letter-spacing: -0.05em; font-weight: 800;">Geschichten, für die man sich Zeit nimmt.</h2>
+    <p style="margin: 0; max-width: 460px; font-size: 19px; line-height: 1.5; color: #4a443d;">Reportagen aus Patagonien, Schmiedekurse, Dachzelte, Espressomaschinen, Lastenräder. Ehrlich getestet, schön erzählt.</p>
+  </div>
+
+  <div style="position: absolute; left: 700px; top: 80px; width: 560px; height: 420px; border-radius: 20px; overflow: hidden;">
+    <img src="patagonien.jpg" alt="" style="position: absolute; left: 0; top: 0; width: 560px; height: 420px; object-fit: cover; display: block;">
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 220px; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);"></div>
+    <div style="position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; flex-direction: column; gap: 8px; color: #ffffff;">
+      <span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; opacity: 0.85;">Reportage · Patagonien</span>
+      <span style="font-size: 26px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 800;">Als Anfänger beim härtesten Pferderennen der Welt</span>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 380px; top: 524px; width: 400px; height: 300px; border-radius: 20px; overflow: hidden;">
+    <img src="messer.jpg" alt="" style="position: absolute; left: 0; top: 0; width: 400px; height: 300px; object-fit: cover; display: block;">
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 180px; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);"></div>
+    <div style="position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; flex-direction: column; gap: 6px; color: #ffffff;">
+      <span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; opacity: 0.85;">Reportage · Handwerk</span>
+      <span style="font-size: 20px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 800;">18 Stunden Aufmerksamkeit: ein Damastmesser schmieden</span>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 820px; top: 540px; width: 340px; height: 255px; border-radius: 20px; overflow: hidden;">
+    <img src="burley.jpg" alt="" style="position: absolute; left: 0; top: 0; width: 340px; height: 255px; object-fit: cover; display: block;">
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);"></div>
+    <div style="position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; flex-direction: column; gap: 6px; color: #ffffff;">
+      <span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; opacity: 0.85;">Test · Familie</span>
+      <span style="font-size: 18px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 800;">Burley Hopper: vom Lastenanhänger zum Bollerwagen</span>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 1200px; top: 560px; width: 190px; height: 255px; border-radius: 20px; overflow: hidden;">
+    <img src="lemmo.jpg" alt="" style="position: absolute; left: 0; top: 0; width: 190px; height: 255px; object-fit: cover; object-position: 60% 50%; display: block;">
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);"></div>
+    <div style="position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 6px; color: #ffffff;">
+      <span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; opacity: 0.85;">Test · Urban</span>
+      <span style="font-size: 16px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 800;">LEMMO ZERO: Less is more?</span>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 56px; top: 500px; width: 260px; display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.4; color: #4a443d;">
+    <span style="font-weight: 700; color: #111111;">Fahrzeit ist Lebenszeit.</span>
+    <span>Urban Mobility, Outdoor, Good Life. Jede Ausgabe ein Buch fürs Wochenende.</span>
+    <a href="#lesen" style="display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: {{accent}};">Aktuelle Ausgabe lesen
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+    </a>
+  </div>
+</div>
+</x-dc>
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#94375B","options":["#94375B","#fa5c40","#0f766e","#111111"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#94375B' };
+  }
+}
+</script>
+</body>
+</html>

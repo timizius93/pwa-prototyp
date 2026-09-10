@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+  <style>
+    body { margin: 0; font-family: Manrope, "Helvetica Neue", Helvetica, Arial, sans-serif; background: #faf6ef; color: #111111; -webkit-font-smoothing: antialiased; }
+    a { color: #111111; text-decoration: none; } a:hover { opacity: 0.8; }
+  </style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 640px; overflow: hidden; background: #faf6ef; color: #111111; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 56px;">
+
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center;">
+    <span style="display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #6b6259;">
+      <span style="width: 8px; height: 8px; border-radius: 100px; background: {{accent}}; display: inline-block;"></span>
+      Vier Magazine, eine App
+    </span>
+    <h2 style="margin: 0; font-size: 64px; line-height: 1.0; letter-spacing: -0.05em; font-weight: 800;">DOWNTOWN macht den Anfang.</h2>
+    <p style="margin: 0; max-width: 560px; font-size: 19px; line-height: 1.5; color: #4a443d;">ENDURO, E-MOUNTAINBIKE und GRAN FONDO folgen. Wir sagen dir Bescheid.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; width: 1120px;">
+    <div style="height: 150px; background: #ffffff; border-radius: 20px; display: flex; align-items: center; justify-content: center; position: relative; box-shadow: 0 0 0 2px {{accent}};">
+      <img src="downtown-pos.png" alt="DOWNTOWN" style="width: 180px; height: auto; display: block;">
+      <span style="position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 100px; background: {{accent}}; color: #ffffff; font-size: 12px; font-weight: 700; letter-spacing: 0.04em;">Jetzt</span>
+    </div>
+    <div style="height: 150px; background: #ffffff; border-radius: 20px; display: flex; align-items: center; justify-content: center; position: relative;">
+      <img src="enduro-pos.png" alt="ENDURO" style="width: 160px; height: auto; display: block; opacity: 0.28; filter: grayscale(1);">
+      <span style="position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 100px; background: #ece6db; color: #6b6259; font-size: 12px; font-weight: 700; letter-spacing: 0.04em;">Bald</span>
+    </div>
+    <div style="height: 150px; background: #ffffff; border-radius: 20px; display: flex; align-items: center; justify-content: center; position: relative;">
+      <img src="emtb-pos.png" alt="E-MOUNTAINBIKE" style="width: 200px; height: auto; display: block; opacity: 0.28; filter: grayscale(1);">
+      <span style="position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 100px; background: #ece6db; color: #6b6259; font-size: 12px; font-weight: 700; letter-spacing: 0.04em;">Bald</span>
+    </div>
+    <div style="height: 150px; background: #ffffff; border-radius: 20px; display: flex; align-items: center; justify-content: center; position: relative;">
+      <img src="granfondo-pos.png" alt="GRAN FONDO" style="width: 120px; height: auto; display: block; opacity: 0.28; filter: grayscale(1);">
+      <span style="position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 100px; background: #ece6db; color: #6b6259; font-size: 12px; font-weight: 700; letter-spacing: 0.04em;">Bald</span>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 10px; align-items: center;">
+    <div style="display: flex; align-items: center; height: 52px; width: 340px; padding: 0 22px; border-radius: 100px; border: 1px solid #d9d1c4; background: #ffffff; font-size: 15px; color: #8a8178; box-sizing: border-box;">Deine E-Mail-Adresse</div>
+    <a href="#newsletter" style="display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 100px; background: #111111; color: #ffffff; font-size: 15px; font-weight: 700;">Sag mir Bescheid</a>
+  </div>
+</div>
+</x-dc>
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#94375B","options":["#94375B","#fa5c40","#0f766e","#111111"]},"$preview":{"width":1440,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#94375B' };
+  }
+}
+</script>
+</body>
+</html>

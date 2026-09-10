@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+  <style>
+    body { margin: 0; font-family: Manrope, "Helvetica Neue", Helvetica, Arial, sans-serif; background: #faf6ef; color: #111111; -webkit-font-smoothing: antialiased; }
+    a { color: #111111; text-decoration: none; } a:hover { opacity: 0.8; }
+  </style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 900px; overflow: hidden; background: #faf6ef; color: #111111;">
+
+  <div style="position: absolute; left: 56px; top: 96px; width: 760px; display: flex; flex-direction: column; gap: 22px;">
+    <span style="display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #6b6259;">
+      <span style="width: 8px; height: 8px; border-radius: 100px; background: {{accent}}; display: inline-block;"></span>
+      Die neue App
+    </span>
+    <h2 style="margin: 0; font-size: 64px; line-height: 1.0; letter-spacing: -0.05em; font-weight: 800;">Dreh dein Handy<br>nie wieder.</h2>
+    <p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.5; color: #4a443d;">DOWNTOWN gibt es jetzt hochkant. Echter Text, Fotos zum Antippen, Tabellen zum Sortieren. So, wie du dein Handy sowieso hältst.</p>
+  </div>
+
+  <div style="position: absolute; left: 90px; top: 470px; width: 520px; height: 300px; transform: rotate(-6deg); opacity: 0.6; background: #ffffff; border: 1px solid #e5dfd3; border-radius: 20px; padding: 22px; box-sizing: border-box; display: flex; gap: 20px; filter: blur(0.5px);">
+    <img src="lemmo.jpg" alt="" style="width: 230px; height: 254px; object-fit: cover; border-radius: 10px; display: block; filter: saturate(0.6);">
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 9px;">
+      <div style="height: 20px; width: 90%; background: #b9b0a4; border-radius: 3px;"></div>
+      <div style="height: 20px; width: 55%; background: #b9b0a4; border-radius: 3px;"></div>
+      <div style="height: 8px;"></div>
+      <div style="height: 8px; width: 100%; background: #d3cbbf; border-radius: 3px;"></div>
+      <div style="height: 8px; width: 96%; background: #d3cbbf; border-radius: 3px;"></div>
+      <div style="height: 8px; width: 98%; background: #d3cbbf; border-radius: 3px;"></div>
+      <div style="height: 8px; width: 88%; background: #d3cbbf; border-radius: 3px;"></div>
+      <div style="height: 8px; width: 100%; background: #d3cbbf; border-radius: 3px;"></div>
+      <div style="height: 8px; width: 70%; background: #d3cbbf; border-radius: 3px;"></div>
+      <div style="height: 8px;"></div>
+      <div style="height: 8px; width: 95%; background: #d3cbbf; border-radius: 3px;"></div>
+      <div style="height: 8px; width: 80%; background: #d3cbbf; border-radius: 3px;"></div>
+      <div style="height: 8px; width: 92%; background: #d3cbbf; border-radius: 3px;"></div>
+    </div>
+  </div>
+  <div style="position: absolute; left: 110px; top: 812px; display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 100px; border: 1px solid #d9d1c4; font-size: 13px; color: #6b6259; background: #faf6ef;">Bisher: Handy drehen, Seite als Bild, zoomen</div>
+
+  <svg width="220" height="120" viewBox="0 0 220 120" fill="none" style="position: absolute; left: 660px; top: 560px;">
+    <path d="M10 100 C 70 20, 140 20, 205 60" stroke="{{accent}}" stroke-width="3" stroke-linecap="round"></path>
+    <path d="M185 40 L 205 60 L 180 70" stroke="{{accent}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+  </svg>
+
+  <div style="position: absolute; left: 900px; top: 130px; width: 320px; height: 660px; background: #0b0a09; border-radius: 46px; padding: 10px; box-sizing: border-box; box-shadow: 0 40px 80px rgba(20,14,8,0.28);">
+    <div style="position: relative; width: 300px; height: 640px; border-radius: 38px; overflow: hidden; background: #ffffff; display: flex; flex-direction: column;">
+
+      <div style="position: relative; width: 300px; height: 230px; flex-shrink: 0; overflow: hidden;">
+        <img src="lemmo.jpg" alt="" style="position: absolute; left: 0; top: 0; width: 300px; height: 230px; object-fit: cover; object-position: 55% 50%; display: block;">
+        <div style="position: absolute; left: 120px; top: 150px; width: 30px; height: 30px; border-radius: 100px; background: {{accent}}; box-shadow: 0 0 0 5px rgba(255,255,255,0.7); display: flex; align-items: center; justify-content: center; color: #ffffff;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+        </div>
+        <div style="position: absolute; left: 176px; top: 120px; width: 30px; height: 30px; border-radius: 100px; background: {{accent}}; box-shadow: 0 0 0 5px rgba(255,255,255,0.7); display: flex; align-items: center; justify-content: center; color: #ffffff;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+        </div>
+        <div style="position: absolute; left: 236px; top: 168px; width: 30px; height: 30px; border-radius: 100px; background: {{accent}}; box-shadow: 0 0 0 5px rgba(255,255,255,0.7); display: flex; align-items: center; justify-content: center; color: #ffffff;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+        </div>
+      </div>
+
+      <div style="padding: 18px 20px 0 20px; display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #8a8178;">Test · Klapprad</span>
+        <h3 style="margin: 0; font-size: 22px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 800;">Less is more? Das LEMMO ZERO im Test</h3>
+        <p style="margin: 0; font-size: 12.5px; line-height: 1.5; color: #4a443d;">Ein Klapprad aus Carbon für die Stadt. [Teaser-Absatz aus dem echten Test]</p>
+      </div>
+
+      <div style="margin: 14px 20px 0 20px; border: 1px solid #ece6db; border-radius: 14px; overflow: hidden; font-size: 12px;">
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding: 9px 12px; background: #faf6ef; font-weight: 700; color: #6b6259;"><span>Technische Daten</span><span style="text-align: right; color: {{accent}};">Antippen</span></div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding: 9px 12px; border-top: 1px solid #ece6db;"><span>Gewicht</span><span style="text-align: right;">[kg]</span></div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding: 9px 12px; border-top: 1px solid #ece6db;"><span>Preis</span><span style="text-align: right;">[€]</span></div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding: 9px 12px; border-top: 1px solid #ece6db;"><span>Faltmaß</span><span style="text-align: right;">[cm]</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="position: absolute; left: 900px; top: 812px; display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 100px; border: 1px solid #d9d1c4; font-size: 13px; color: #6b6259; background: #faf6ef;">Jetzt: hochkant, echter Text, Details zum Antippen</div>
+</div>
+</x-dc>
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#94375B","options":["#94375B","#fa5c40","#0f766e","#111111"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#94375B' };
+  }
+}
+</script>
+</body>
+</html>

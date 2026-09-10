@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+  <style>
+    body { margin: 0; font-family: Manrope, "Helvetica Neue", Helvetica, Arial, sans-serif; background: #faf6ef; color: #111111; -webkit-font-smoothing: antialiased; }
+    a { color: #111111; text-decoration: none; } a:hover { opacity: 0.8; }
+  </style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 760px; overflow: hidden; background: #faf6ef; color: #111111;">
+
+  <img src="cover012.jpg" alt="DOWNTOWN #012 Rein ins Leben" style="position: absolute; left: 56px; top: 80px; width: 680px; height: 510px; object-fit: cover; border-radius: 20px; display: block; box-shadow: 0 30px 60px rgba(30,20,10,0.16);">
+  <span style="position: absolute; left: 56px; top: 612px; font-size: 13px; color: #6b6259;">Cover im Hochformat folgt mit der ersten Ausgabe in der neuen App.</span>
+
+  <div style="position: absolute; left: 800px; top: 96px; width: 584px; display: flex; flex-direction: column; gap: 22px;">
+    <span style="display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #6b6259;">
+      <span style="width: 8px; height: 8px; border-radius: 100px; background: {{accent}}; display: inline-block;"></span>
+      Aktuelle Ausgabe · #012 · September 2026
+    </span>
+    <h2 style="margin: 0; font-size: 58px; line-height: 1.0; letter-spacing: -0.05em; font-weight: 800;">Rein ins Leben.</h2>
+
+    <div style="display: flex; flex-direction: column; gap: 0; border-top: 1px solid #e5dfd3;">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #e5dfd3; font-size: 17px;"><span style="font-weight: 600;">[Artikel 1 aus #012]</span><span style="font-size: 13px; color: #8a8178;">[Rubrik]</span></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #e5dfd3; font-size: 17px;"><span style="font-weight: 600;">[Artikel 2 aus #012]</span><span style="font-size: 13px; color: #8a8178;">[Rubrik]</span></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #e5dfd3; font-size: 17px;"><span style="font-weight: 600;">[Artikel 3 aus #012]</span><span style="font-size: 13px; color: #8a8178;">[Rubrik]</span></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #e5dfd3; font-size: 17px;"><span style="font-weight: 600;">[Artikel 4 aus #012]</span><span style="font-size: 13px; color: #8a8178;">[Rubrik]</span></div>
+      <div style="padding: 14px 0; font-size: 14px; color: #8a8178;">und [XX] weitere Artikel</div>
+    </div>
+
+    <div style="display: flex; gap: 14px; align-items: center;">
+      <a href="#lesen" style="display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 100px; background: {{accent}}; color: #ffffff; font-size: 17px; font-weight: 700;">Jetzt lesen
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+      </a>
+      <span style="font-size: 14px; color: #6b6259;">Direkt im Browser, auch ohne Installation.</span>
+    </div>
+
+    <span style="font-size: 14px; color: #6b6259; letter-spacing: 0.02em;">Seit [JAHR] · [XX] Ausgaben · [XXX] getestete Produkte · kostenlos</span>
+  </div>
+</div>
+</x-dc>
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#94375B","options":["#94375B","#fa5c40","#0f766e","#111111"]},"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#94375B' };
+  }
+}
+</script>
+</body>
+</html>

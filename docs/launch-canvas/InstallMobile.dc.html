@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+  <style>
+    body { margin: 0; font-family: Manrope, "Helvetica Neue", Helvetica, Arial, sans-serif; background: #faf6ef; color: #111111; -webkit-font-smoothing: antialiased; }
+    a { color: #111111; text-decoration: none; } a:hover { opacity: 0.8; }
+  </style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1040px; overflow: hidden; background: #faf6ef; color: #111111;">
+
+  <div style="position: absolute; left: 20px; right: 20px; top: 56px; display: flex; flex-direction: column; gap: 14px;">
+    <span style="display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #6b6259;">
+      <span style="width: 8px; height: 8px; border-radius: 100px; background: {{accent}}; display: inline-block;"></span>
+      Für dein iPhone
+    </span>
+    <h2 style="margin: 0; font-size: 40px; line-height: 1.0; letter-spacing: -0.05em; font-weight: 800;">Aufs Handy holen.</h2>
+    <p style="margin: 0; font-size: 16px; line-height: 1.45; color: #4a443d;">Kein Store. Drei Schritte in Safari, keine Minute.</p>
+  </div>
+
+  <div style="position: absolute; left: 20px; right: 20px; top: 200px; display: flex; flex-direction: column; gap: 12px;">
+
+    <div style="background: #ffffff; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <span style="width: 36px; height: 36px; border-radius: 100px; background: {{accent}}; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; flex-shrink: 0;">1</span>
+        <span style="font-size: 17px; font-weight: 600; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px;">Tippe unten auf Teilen
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"></path><path d="M8 7l4-4 4 4"></path><path d="M5 11v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"></path></svg>
+        </span>
+      </div>
+      <div style="height: 96px; border-radius: 12px; border: 1px dashed #d9d1c4; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8a8178;">[iOS-Screenshot: Safari-Leiste mit Teilen-Symbol]</div>
+    </div>
+
+    <div style="background: #ffffff; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <span style="width: 36px; height: 36px; border-radius: 100px; background: {{accent}}; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; flex-shrink: 0;">2</span>
+        <span style="font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">Wähle „Zum Home-Bildschirm“</span>
+      </div>
+      <div style="height: 96px; border-radius: 12px; border: 1px dashed #d9d1c4; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8a8178;">[iOS-Screenshot: Teilen-Menü, Eintrag markiert]</div>
+    </div>
+
+    <div style="background: #ffffff; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <span style="width: 36px; height: 36px; border-radius: 100px; background: {{accent}}; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; flex-shrink: 0;">3</span>
+        <span style="font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">Tippe auf „Hinzufügen“</span>
+      </div>
+      <div style="height: 96px; border-radius: 12px; border: 1px dashed #d9d1c4; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8a8178;">[iOS-Screenshot: DOWNTOWN-Icon auf dem Home-Bildschirm]</div>
+    </div>
+
+    <div style="background: #f1ebe0; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 6px;">
+      <span style="font-size: 15px; font-weight: 700; letter-spacing: -0.01em;">Du hattest schon die alte App?</span>
+      <span style="font-size: 14px; line-height: 1.45; color: #4a443d;">Deine alten Ausgaben bleiben in der bisherigen App. Alles Neue findest du hier.</span>
+    </div>
+
+    <a href="#safari" style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #6b6259; padding: 4px 2px;">Nicht in Safari? Hier öffnen
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+    </a>
+  </div>
+
+  <a href="#lesen" style="position: absolute; left: 20px; right: 20px; bottom: 34px; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 100px; border: 1px solid #111111; color: #111111; font-size: 16px; font-weight: 700; background: #faf6ef;">Erst mal im Browser lesen</a>
+</div>
+</x-dc>
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#94375B","options":["#94375B","#fa5c40","#0f766e","#111111"]},"$preview":{"width":390,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#94375B' };
+  }
+}
+</script>
+</body>
+</html>

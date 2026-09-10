@@ -1,0 +1,33 @@
+{
+  "pages": [
+    { "id": "page-1", "name": "DOWNTOWN" },
+    { "id": "page-2", "name": "Template: die anderen drei" }
+  ],
+  "artboards": [
+    { "file": "Main.dc.html", "title": "Beat 0 · Hero (Desktop)", "x": 0, "y": 0, "w": 1440, "h": 900, "page": "page-1" },
+    { "file": "HeroMobile.dc.html", "title": "Beat 0 · Hero (iPhone)", "x": 1540, "y": 0, "w": 390, "h": 844, "page": "page-1" },
+    { "file": "Geschichten.dc.html", "title": "Beat 1 · Geschichten", "x": 0, "y": 1060, "w": 1440, "h": 900, "page": "page-1" },
+    { "file": "Lebendig.dc.html", "title": "Beat 2 · Dreh dein Handy nie wieder (Scroll ~60 %)", "x": 0, "y": 2120, "w": 1440, "h": 900, "page": "page-1" },
+    { "file": "Tests.dc.html", "title": "Beat 3 · Tests, die du sortieren kannst", "x": 0, "y": 3180, "w": 1440, "h": 760, "page": "page-1" },
+    { "file": "AppStreifen.dc.html", "title": "Beat 4 · Was die App sonst noch kann", "x": 0, "y": 4100, "w": 1440, "h": 640, "page": "page-1" },
+    { "file": "InstallDesktop.dc.html", "title": "Beat 5 · Installieren (Desktop)", "x": 0, "y": 4900, "w": 1440, "h": 760, "page": "page-1" },
+    { "file": "InstallMobile.dc.html", "title": "Beat 5 · Installieren (iPhone, Safari)", "x": 1540, "y": 4900, "w": 390, "h": 1040, "page": "page-1" },
+    { "file": "Ausgabe.dc.html", "title": "Beat 6 · Die aktuelle Ausgabe", "x": 0, "y": 6100, "w": 1440, "h": 760, "page": "page-1" },
+    { "file": "Ausblick.dc.html", "title": "Beat 7 · Ausblick", "x": 0, "y": 7020, "w": 1440, "h": 640, "page": "page-1" },
+    { "file": "HeroEnduro.dc.html", "title": "Hero · ENDURO", "x": 0, "y": 0, "w": 1440, "h": 900, "page": "page-2" },
+    { "file": "HeroEmtb.dc.html", "title": "Hero · E-MOUNTAINBIKE", "x": 0, "y": 1060, "w": 1440, "h": 900, "page": "page-2" },
+    { "file": "HeroGranfondo.dc.html", "title": "Hero · GRAN FONDO", "x": 0, "y": 2120, "w": 1440, "h": 900, "page": "page-2" }
+  ],
+  "annotations": [
+    { "id": "hero-note", "x": 2010, "y": 0, "w": 320, "page": "page-1", "text": "Hero, Lightship-Muster\nRiesige Typo, davor zwei überlappende Fotos (Patagonien-Reportage + Cover #012). Beim Scrollen wandern die Fotos leicht gegeneinander. Akzent: DOWNTOWN-Lila #94375B. Schrift Manrope als Stellvertreter für die Hausschrift. Fotos = echte Website-Motive, für den Bau aus dem Archiv in hoher Auflösung. Alle Copy-Zeilen = Vorschlag, Redaktion / Robin lesen drüber." },
+    { "id": "stories-note", "x": 1540, "y": 1060, "w": 340, "page": "page-1", "text": "Beat 1, Geschichten\nInhalts-Beat zuerst: Kaltkontakte verstehen in drei Sekunden, was DOWNTOWN ist. Vier echte Storys von der Website (Patagonien, Damastmesser, Burley Hopper, LEMMO ZERO). Kacheln blenden beim Scrollen versetzt ein." },
+    { "id": "handy-note", "x": 1540, "y": 2120, "w": 340, "page": "page-1", "text": "Beat 2, Scroll-Mechanik\nGepinnt. Die flache Querformat-Seite (links) dreht sich beim Scrollen ins Hochformat und wird zum echten Artikel (rechts). Botschaft aus Lesersicht: „Dreh dein Handy nie wieder.“ Gezeigt: Zustand bei ~60 % Scroll. Copy vorläufig, Redaktion schärft nach." },
+    { "id": "tests-note", "x": 1540, "y": 3180, "w": 340, "page": "page-1", "text": "Beat 3, Tests\nEchter Vergleichstest (Fahrradtaschen). Beim Scrollen sortiert sich die Tabelle einmal nach Preis, dann nach Gewicht. Auf Mobile werden die Zeilen zu Karten mit „Sortieren nach“." },
+    { "id": "app-note", "x": 1540, "y": 4100, "w": 340, "page": "page-1", "text": "Beat 4, App-Streifen\nDie drei kleinen App-Argumente in einem Streifen statt drei Einzel-Beats: Offline, Zuerst hier (gilt die Regel „Magazin vor Website“ noch? Tim prüft), DE/EN. Dazu die Beruhigung für Nutzer der alten App." },
+    { "id": "install-note", "x": 2010, "y": 4900, "w": 320, "page": "page-1", "text": "Beat 5, Installieren\nGeräteabhängig: iPhone Safari = drei Schritte, Android = ein Button mit nativem Prompt, Desktop = QR-Code. Sprungmarke #installieren für den Link aus der alten App. Screenshots werden echte iOS-Screenshots." },
+    { "id": "ausgabe-note", "x": 1540, "y": 6100, "w": 340, "page": "page-1", "text": "Beat 6, aktuelle Ausgabe\nCover + Inhaltsverzeichnis als Teaser, „Jetzt lesen“ öffnet die Ausgabe im Browser. Beleg-Zeile mit den Zahlen der heutigen Seite (Ausgaben, getestete Produkte). Das Hochformat-Cover kommt mit der ersten Ausgabe in der neuen App." },
+    { "id": "ausblick-note", "x": 1540, "y": 7020, "w": 320, "page": "page-1", "text": "Beat 7, Ausblick\nDOWNTOWN aktiv, die anderen drei gedimmt. Newsletter-Feld optional, Tool offen. Für ENDURO, E-MTB und GRAN FONDO wird dieselbe Seite mit eigenem Logo, Akzent, Schrift, Fotos und Storys befüllt." },
+    { "id": "template-note", "x": 1540, "y": 0, "w": 380, "page": "page-2", "text": "Template-Prinzip\nDerselbe Hero, nur die Konfiguration wechselt: Logo, Akzentfarbe (aus dem jeweiligen Logo gezogen: ENDURO-Blau, E-MTB-Grün, GRAN-FONDO-Rot, Julian entscheidet final), zwei Fotos (Reportage + aktuelles Cover, von den Websites), eine Copy-Zeile. Alle anderen Beats funktionieren genauso: vier Storys, ein Vergleichstest, Cover, Ausblick. Bei E-MOUNTAINBIKE ist das Wort lang, deshalb kleinere Riesen-Typo." }
+  ],
+  "launch": { "view": "canvas", "page": "page-2" }
+}

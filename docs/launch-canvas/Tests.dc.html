@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+  <style>
+    body { margin: 0; font-family: Manrope, "Helvetica Neue", Helvetica, Arial, sans-serif; background: #faf6ef; color: #111111; -webkit-font-smoothing: antialiased; }
+    a { color: #111111; text-decoration: none; } a:hover { opacity: 0.8; }
+  </style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 760px; overflow: hidden; background: #faf6ef; color: #111111;">
+
+  <img src="tasche.jpg" alt="Fahrradtaschen-Test" style="position: absolute; left: 56px; top: 80px; width: 640px; height: 600px; object-fit: cover; border-radius: 20px; display: block;">
+  <div style="position: absolute; left: 80px; top: 104px; display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 100px; background: rgba(255,255,255,0.9); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #111111;">Vergleichstest</div>
+
+  <div style="position: absolute; left: 760px; top: 96px; width: 620px; display: flex; flex-direction: column; gap: 22px;">
+    <span style="display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #6b6259;">
+      <span style="width: 8px; height: 8px; border-radius: 100px; background: {{accent}}; display: inline-block;"></span>
+      Ehrlich getestet
+    </span>
+    <h2 style="margin: 0; font-size: 58px; line-height: 1.0; letter-spacing: -0.05em; font-weight: 800;">Deine Reihenfolge,<br>nicht unsere.</h2>
+    <p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.5; color: #4a443d;">Welche Fahrradtasche passt auf deinen Gepäckträger? Tipp auf Preis, Volumen oder Gewicht, und die Tabelle sortiert sich um.</p>
+  </div>
+
+  <div style="position: absolute; left: 760px; top: 400px; width: 620px; border: 1px solid #ece6db; border-radius: 16px; overflow: hidden; background: #ffffff; font-size: 15px;">
+    <div style="display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 0; padding: 14px 20px; background: #faf6ef; font-weight: 700; color: #6b6259;">
+      <span>Tasche</span>
+      <span style="display: flex; align-items: center; justify-content: flex-end; gap: 6px; color: {{accent}};">Preis
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg>
+      </span>
+      <span style="display: flex; align-items: center; justify-content: flex-end; gap: 6px;">Volumen
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l4-4 4 4"></path><path d="M16 15l-4 4-4-4"></path></svg>
+      </span>
+      <span style="display: flex; align-items: center; justify-content: flex-end; gap: 6px;">Gewicht
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l4-4 4 4"></path><path d="M16 15l-4 4-4-4"></path></svg>
+      </span>
+    </div>
+    <div style="display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 0; padding: 13px 20px; border-top: 1px solid #ece6db;"><span style="font-weight: 600;">[Tasche 1]</span><span style="text-align: right;">[€]</span><span style="text-align: right;">[l]</span><span style="text-align: right;">[g]</span></div>
+    <div style="display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 0; padding: 13px 20px; border-top: 1px solid #ece6db;"><span style="font-weight: 600;">[Tasche 2]</span><span style="text-align: right;">[€]</span><span style="text-align: right;">[l]</span><span style="text-align: right;">[g]</span></div>
+    <div style="display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 0; padding: 13px 20px; border-top: 1px solid #ece6db;"><span style="font-weight: 600;">[Tasche 3]</span><span style="text-align: right;">[€]</span><span style="text-align: right;">[l]</span><span style="text-align: right;">[g]</span></div>
+    <div style="display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 0; padding: 13px 20px; border-top: 1px solid #ece6db;"><span style="font-weight: 600;">[Tasche 4]</span><span style="text-align: right;">[€]</span><span style="text-align: right;">[l]</span><span style="text-align: right;">[g]</span></div>
+  </div>
+  <span style="position: absolute; left: 760px; top: 672px; width: 620px; font-size: 13px; color: #6b6259;">Beim Scrollen sortiert die Tabelle einmal nach Preis, dann nach Gewicht. Werte aus dem echten Test.</span>
+</div>
+</x-dc>
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#94375B","options":["#94375B","#fa5c40","#0f766e","#111111"]},"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#94375B' };
+  }
+}
+</script>
+</body>
+</html>

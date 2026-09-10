@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+  <style>
+    body { margin: 0; font-family: Manrope, "Helvetica Neue", Helvetica, Arial, sans-serif; background: #faf6ef; color: #111111; -webkit-font-smoothing: antialiased; }
+    a { color: #111111; text-decoration: none; } a:hover { opacity: 0.8; }
+  </style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 900px; overflow: hidden; background: #faf6ef; color: #111111;">
+
+  <div style="position: absolute; left: 170px; top: 24px; width: 1100px; height: 56px; box-sizing: border-box; padding: 0 12px 0 24px; border-radius: 100px; background: #ffffff; display: flex; align-items: center; justify-content: space-between;">
+    <img src="downtown-pos.png" alt="DOWNTOWN" style="height: 18px; width: auto; display: block;">
+    <div style="display: flex; gap: 28px; align-items: center; font-size: 15px; font-weight: 600;">
+      <a href="#geschichten">Geschichten</a>
+      <a href="#tests">Tests</a>
+      <a href="#app">Die App</a>
+    </div>
+    <a href="#installieren" style="display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 100px; background: {{accent}}; color: #ffffff; font-size: 14px; font-weight: 700;">Aufs Handy holen</a>
+  </div>
+
+  <div style="position: absolute; left: 56px; top: 96px; font-size: 200px; line-height: 0.92; letter-spacing: -0.05em; font-weight: 800; white-space: nowrap;">Das ist</div>
+  <div style="position: absolute; right: 56px; top: 296px; font-size: 180px; line-height: 0.92; letter-spacing: -0.05em; font-weight: 800; white-space: nowrap;">DOWNTOWN.</div>
+
+  <img src="patagonien.jpg" alt="Reiter beim Pass of Tears in Patagonien" style="position: absolute; left: 470px; top: 236px; width: 620px; height: 465px; object-fit: cover; border-radius: 20px; display: block;">
+  <img src="cover012.jpg" alt="DOWNTOWN Ausgabe #012 Rein ins Leben" style="position: absolute; left: 830px; top: 470px; width: 520px; height: 390px; object-fit: cover; border-radius: 20px; display: block; box-shadow: 0 30px 60px rgba(30,20,10,0.18);">
+
+  <div style="position: absolute; left: 56px; top: 560px; width: 380px; display: flex; flex-direction: column; gap: 22px;">
+    <p style="margin: 0; font-size: 20px; line-height: 1.45; letter-spacing: -0.01em; color: #2b2622;">Das Lifestyle-Magazin für Stadt, Rad und alles dazwischen. Jetzt ohne App Store, direkt auf deinem Handy.</p>
+    <a href="#installieren" style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 100px; background: {{accent}}; color: #ffffff; font-size: 17px; font-weight: 700;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>
+      Aufs Handy holen
+    </a>
+    <span style="font-size: 14px; color: #6b6259;">Kostenlos · Kein Store · Kein Konto</span>
+  </div>
+</div>
+</x-dc>
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#94375B","options":["#94375B","#fa5c40","#0f766e","#111111"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#94375B' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magazin-PWA — Entscheidungsvorlage</title>
+<style>
+  :root{
+    --bg:#0c0c0d; --panel:#151517; --ink:#f2f2f3; --muted:#9a9aa2; --line:#2a2a2e;
+    --teal:#1f9e8c; --green:#3ecf8e; --amber:#ffb84d; --red:#ff5a5a; --accent:#7aa7ff;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{height:100%}
+  body{background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; overflow:hidden}
+  .slide{display:none; height:100vh; padding:5vh 7vw 9vh; flex-direction:column; justify-content:center; overflow-y:auto}
+  .slide.active{display:flex}
+  .eyebrow{font-size:13px; letter-spacing:.25em; text-transform:uppercase; color:var(--muted); margin-bottom:18px}
+  h1{font-size:clamp(34px,5vw,58px); line-height:1.08; font-weight:800; margin-bottom:22px}
+  h2{font-size:clamp(26px,3.4vw,40px); line-height:1.12; font-weight:800; margin-bottom:20px}
+  p.lead{font-size:clamp(16px,1.6vw,21px); color:var(--muted); line-height:1.55; max-width:62ch}
+  strong{color:var(--ink)}
+  .kicker-teal{color:var(--teal)} .kicker-green{color:var(--green)} .kicker-amber{color:var(--amber)} .kicker-red{color:var(--red)}
+  ul.points{list-style:none; margin-top:18px; font-size:clamp(15px,1.45vw,19px); line-height:1.5}
+  ul.points li{padding:10px 0 10px 30px; position:relative; border-bottom:1px solid var(--line); color:#d9d9de}
+  ul.points li:last-child{border-bottom:none}
+  ul.points li::before{content:"—"; position:absolute; left:0; color:var(--teal)}
+  ul.points.good li::before{content:"✓"; color:var(--green)}
+  ul.points.open li::before{content:"○"; color:var(--amber)}
+  table{width:100%; border-collapse:collapse; margin-top:16px; font-size:clamp(13px,1.25vw,16px)}
+  th{text-transform:uppercase; font-size:.78em; letter-spacing:.08em; color:var(--muted); padding:8px 12px; border-bottom:2px solid var(--line); text-align:left}
+  td{padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.4; color:#d9d9de}
+  .ok{color:var(--green); font-weight:700} .warn{color:var(--amber); font-weight:700} .bad{color:var(--red); font-weight:700}
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:34px; margin-top:10px}
+  .cols3{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:16px}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px 24px; margin-top:16px}
+  .card h3{font-size:clamp(15px,1.5vw,19px); margin-bottom:10px}
+  .card p, .card li{font-size:clamp(13.5px,1.3vw,16px); color:var(--muted); line-height:1.5}
+  .big{font-size:clamp(38px,5.2vw,72px); font-weight:800; line-height:1}
+  .metric{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:24px 22px; text-align:center}
+  .metric .big{color:var(--teal); font-size:clamp(30px,3.6vw,52px)}
+  .metric .lbl{margin-top:10px; font-size:clamp(12.5px,1.15vw,15px); color:var(--muted); line-height:1.4}
+  .metric .lbl strong{color:#d9d9de}
+  .metrics{display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:22px}
+  .footer{position:fixed; bottom:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; padding:14px 7vw; font-size:12px; color:var(--muted); border-top:1px solid var(--line); background:rgba(12,12,13,.92); backdrop-filter:blur(6px); z-index:5}
+  .progress{position:fixed; top:0; left:0; height:3px; background:var(--teal); transition:width .25s ease; z-index:5}
+  .tag{display:inline-block; font-size:11px; letter-spacing:.15em; text-transform:uppercase; padding:4px 10px; border-radius:999px; border:1px solid var(--line); color:var(--muted); margin-right:8px; margin-bottom:14px}
+  .tag.teal{border-color:var(--teal); color:var(--teal)}
+  .tag.green{border-color:var(--green); color:var(--green)}
+  .tag.amber{border-color:var(--amber); color:var(--amber)}
+  .small{font-size:clamp(12px,1.1vw,14px); color:var(--muted); margin-top:18px; line-height:1.5}
+  .ask{counter-reset:ask; list-style:none; margin-top:8px}
+  .ask li{counter-increment:ask; position:relative; padding:18px 0 18px 64px; border-bottom:1px solid var(--line); font-size:clamp(16px,1.6vw,21px); line-height:1.45; color:#d9d9de}
+  .ask li:last-child{border-bottom:none}
+  .ask li::before{content:counter(ask); position:absolute; left:0; top:14px; width:42px; height:42px; border-radius:50%; background:var(--teal); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:20px}
+  .ask li .sub{display:block; font-size:clamp(13px,1.2vw,15.5px); color:var(--muted); margin-top:4px}
+  @media (max-width:900px){ .metrics{grid-template-columns:1fr 1fr} .cols3{grid-template-columns:1fr} }
+  @media (max-width:760px){ .cols{grid-template-columns:1fr} .slide{justify-content:flex-start; padding-top:7vh} }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- 1 · Titel -->
+<section class="slide active">
+  <div class="eyebrow">41 Publishing · Magazin-PWA · Entscheidungsvorlage · Juli 2026</div>
+  <h1>Vom Piloten<br>zur Produktion.</h1>
+  <p class="lead">Was der Pilot <strong>bewiesen</strong> hat, was er <strong>bewusst nicht</strong> beweist — und was der nächste Schritt braucht.</p>
+  <p class="small">Dieses Deck kommt nach der Live-Demo. Alles, was ihr eben gesehen habt, läuft heute: <strong>41-magazin.vercel.app</strong></p>
+</section>
+
+<!-- 2 · Das war kein Mockup -->
+<section class="slide">
+  <div class="eyebrow">Einordnung der Demo</div>
+  <h2>Das war <span class="kicker-teal">kein Mockup.</span></h2>
+  <ul class="points good">
+    <li><strong>Echtes CMS, echte App:</strong> Sanity-Studio + PWA-Reader, live im Netz — kein Klick war simuliert</li>
+    <li><strong>Echte Inhalte:</strong> vier Artikel aus E-MTB #042, vollständig übertragen — inklusive Vergleichstest, Award-Boxen, interaktivem Bike</li>
+    <li><strong>Zweisprachig:</strong> alle Pilot-Inhalte DE + EN, ein Schalter, eine Pflege-Oberfläche</li>
+    <li><strong>Werbung eingebaut:</strong> das heutige Verkaufsmodell (ganze Seiten, Klick-Zonen) plus eine neue Premium-Klasse (Specialized-Modul)</li>
+    <li><strong>Gebaut in Teilzeit</strong> — von Tim mit KI als Implementierungs-Partner, ohne Agentur, ohne Dev-Team</li>
+  </ul>
+</section>
+
+<!-- 3 · Warum -->
+<section class="slide">
+  <div class="eyebrow">Ausgangslage</div>
+  <h2>Warum wir das tun</h2>
+  <div class="cols">
+    <div class="card">
+      <h3 class="kicker-red">Das heutige System ist ein totes Gleis</h3>
+      <ul class="points">
+        <li>Button Publish: kein aktiver Hersteller-Support — ein Komplettausfall ist bereits passiert</li>
+        <li>Der Export enthält <strong>null strukturierte Daten</strong> — jede Seite ist ein Pixelbild. Nichts ist durchsuchbar, nichts wiederverwendbar</li>
+        <li>Jede Ausgabe läuft durch eine externe Dienstleister-Schleife (GZD)</li>
+        <li>Distribution hängt an App-Store-Freigaben</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="kicker-green">Die PWA dreht das um</h3>
+      <ul class="points good">
+        <li>Inhalte als strukturierte Daten — einmal gepflegt, überall nutzbar</li>
+        <li>Pflege im eigenen Haus, im Browser, ohne Spezial-Software</li>
+        <li>Veröffentlichung ohne Store-Freigabe, Updates sofort</li>
+        <li>Interaktive Inhalte, die Print und Button-App technisch nicht können</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small">Strategisch, nicht Panik: Es geht nicht darum, dass heute etwas brennt — sondern darum, nicht auf einem System ohne Zukunft weiterzubauen.</p>
+</section>
+
+<!-- 4 · Gemessen, nicht behauptet -->
+<section class="slide">
+  <div class="eyebrow">Der Pilot war ein Risiko-Pilot</div>
+  <h2>Gemessen, <span class="kicker-teal">nicht behauptet.</span></h2>
+  <p class="lead">Wir haben nicht die schönste Demo gebaut, sondern die unbequemen Fragen zuerst getestet. Das sind die Ergebnisse:</p>
+  <div class="metrics">
+    <div class="metric"><div class="big">✓</div><div class="lbl"><strong>Offline auf iOS</strong><br>7-Tage-Härtetest bestanden</div></div>
+    <div class="metric"><div class="big">~30<span style="font-size:.45em"> min</span></div><div class="lbl"><strong>pro Artikel</strong><br>von Hand gestoppt, nicht geschätzt</div></div>
+    <div class="metric"><div class="big">94<span style="font-size:.45em">/100</span></div><div class="lbl"><strong>Lighthouse-Performance</strong><br>bei voller Ausgaben-Größe</div></div>
+    <div class="metric"><div class="big">−51<span style="font-size:.45em"> %</span></div><div class="lbl"><strong>Bild-Traffic mobil</strong><br>durch responsive Auslieferung</div></div>
+    <div class="metric"><div class="big">431</div><div class="lbl"><strong>Bilder, eine Ausgabe</strong><br>läuft flüssig auf dem iPhone</div></div>
+  </div>
+  <p class="small">Jede dieser Zahlen hat ein dokumentiertes Mess-Protokoll. Die nächsten Folien zeigen die drei wichtigsten im Detail.</p>
+</section>
+
+<!-- 5 · Zeit pro Artikel -->
+<section class="slide">
+  <span class="tag teal">Messung 1 · Workflow</span>
+  <h2>Ein fertiger Heft-Artikel ist in<br><span class="kicker-teal">~30 Minuten</span> in der App.</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Die Messung</h3>
+      <ul class="points good">
+        <li>Ein kompletter Artikel aus #042 — 17 Fotos, Heft-Median — von Hand im Studio eingepflegt, mit Stoppuhr</li>
+        <li><strong>~30 min</strong> einsprachig · <strong>~45 min</strong> mit englischer Fassung</li>
+        <li>Hochgerechnet: eine ganze Ausgabe ≈ <strong>~12 h</strong> Studio-Zeit (bilingual ~18 h)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="kicker-amber">Ehrlich eingeordnet</h3>
+      <p>Gemessen ist die <strong>Übertragung eines fertig gestalteten Artikels</strong> — der kreative Erstentwurf steckte schon im InDesign. Und: Es war die erste, ungeübte Runde — Routine wird schneller, nicht langsamer.</p>
+      <p style="margin-top:10px">Zum Vergleich fehlt die Gegenzahl: <strong>Was kostet derselbe Schritt heute über GZD?</strong> Die liegt in eurem Haus.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Offline / iOS -->
+<section class="slide">
+  <span class="tag green">Messung 2 · Das größte Risiko</span>
+  <h2>Offline auf dem iPhone:<br><span class="kicker-green">Härtetest bestanden.</span></h2>
+  <p class="lead">Das bekannteste Risiko des Projekts: iOS räumt Web-Speicher aggressiv auf — funktioniert eine gespeicherte Ausgabe nach Wochen noch, wie in der heutigen App? Wir haben es nicht recherchiert, sondern <strong>getestet</strong>.</p>
+  <ul class="points good">
+    <li>Ausgabe auf dem iPhone gespeichert („Ausgabe offline speichern" — ein Tipp, ~17 MB)</li>
+    <li>Über <strong>7 Tage später im Flugmodus geöffnet: vollständig lesbar, alle Bilder da</strong></li>
+    <li>Damit ist die K.-o.-Frage des Projekts positiv beantwortet — auf echter Hardware, nicht im Labor</li>
+  </ul>
+  <p class="small">Plan B (App-Wrapper via Capacitor, zurück in den Store) war vorbereitet — wird nicht gebraucht, bleibt als dokumentierte Absicherung in der Schublade.</p>
+</section>
+
+<!-- 7 · Last-Test -->
+<section class="slide">
+  <span class="tag teal">Messung 3 · Echte Größe</span>
+  <h2>Wir haben gegen eine <span class="kicker-teal">echte Ausgabe</span> getestet — und dabei einen Crash gefunden.</h2>
+  <ul class="points">
+    <li>Eine reale Ausgabe hat <strong>474 Bilder</strong> — nicht die ~200, mit denen anfangs gerechnet wurde. Wir haben nachgezählt statt geschätzt</li>
+    <li>Testausgabe in Originalgröße nachgebaut: 33 Seiten, 431 echte Magazin-Fotos</li>
+    <li><strong>Ergebnis: iPhone-Absturz.</strong> Zu viele Bilder gleichzeitig im Speicher — ein Fehler, der sonst erst beim Launch aufgefallen wäre</li>
+  </ul>
+  <ul class="points good">
+    <li><strong>Ursache verstanden, gelöst, erneut auf dem iPhone verifiziert:</strong> die volle Ausgabe blättert jetzt flüssig</li>
+  </ul>
+  <p class="small">Genau dafür war der Pilot da: Probleme finden, bevor Leser sie finden. Dieses hätte im Zweifel den Launch gekostet.</p>
+</section>
+
+<!-- 8 · Kosten -->
+<section class="slide">
+  <div class="eyebrow">Betriebskosten</div>
+  <h2>Die Kostenfrage ist eine <span class="kicker-teal">Architekturfrage.</span></h2>
+  <div class="cols">
+    <div class="card">
+      <h3 class="kicker-green">Richtig gebaut</h3>
+      <p class="big" style="color:var(--green); font-size:clamp(28px,3.2vw,44px)">~ 800–1.000 €/Jahr</p>
+      <p style="margin-top:8px">Laufende Infrastruktur für <strong>alle vier Magazine</strong>: CMS + Hosting + CDN, Managed Services, kein eigener Server. Preise live verifiziert.</p>
+    </div>
+    <div class="card">
+      <h3 class="kicker-red">Falsch gebaut</h3>
+      <p class="big" style="color:var(--red); font-size:clamp(28px,3.2vw,44px)">~ 8–10 k €/Jahr</p>
+      <p style="margin-top:8px">Dieselben Anbieter, ohne Kosten-Architektur: Bild-Traffic läuft ungebremst gegen die Volumen-Tarife.</p>
+    </div>
+  </div>
+  <ul class="points good">
+    <li>Der Unterschied ist keine Anbieter-Eigenschaft, sondern <strong>etwa eine Woche Architektur-Arbeit</strong> — genau dafür steht der Senior-Entwickler im Budget (nächste Folien)</li>
+    <li>Die zwei größten Hebel sind im Piloten schon gebaut bzw. fertig geplant: responsive Bild-Auslieferung <strong>(gemessen: −34 bis −51 %)</strong> + CDN-Zwischenschicht (Umsetzungsplan liegt vor)</li>
+  </ul>
+  <p class="small">Was hier bewusst fehlt: der Vergleich zu den Ist-Kosten von heute (Button Publish + GZD + Stores). Diese Zahl liegt in eurem Haus — sie ist Teil unseres Asks am Ende.</p>
+</section>
+
+<!-- 9 · Erlöse -->
+<section class="slide">
+  <div class="eyebrow">Erlös-Seite</div>
+  <h2>Werbung: gleicher Verkauf,<br>plus eine <span class="kicker-teal">neue Premium-Klasse.</span></h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Das heutige Modell, 1:1 übernommen</h3>
+      <p>Ganze Anzeigen-Seiten im Heft-Rhythmus (~23 % der Seiten), Kunde liefert das fertige Motiv, Klick-Zonen mit getrackten Links darüber. Kein Umlernen für den Verkauf.</p>
+    </div>
+    <div class="card">
+      <h3 class="kicker-teal">Neu: interaktive Premium-Anzeigen</h3>
+      <p>Das Specialized-Modul aus der Demo — Parallax, Animation, Interaktion — ist im Heft und in der Button-App <strong>technisch unmöglich</strong>. Eine neue Produktklasse für 1–2 Top-Kunden pro Ausgabe, zu einem Premium-Preis.</p>
+    </div>
+  </div>
+  <p class="small"><strong>Ehrlich:</strong> Den Premium-Preis hat noch kein Kunde gesehen oder bestätigt — das ist eine Hypothese, kein Umsatz. Der nächste Schritt wäre, das Modul einem Vermarkter zu zeigen.</p>
+</section>
+
+<!-- 10 · Honest Slide -->
+<section class="slide">
+  <span class="tag amber">Transparenz</span>
+  <h2>Was der Pilot <span class="kicker-amber">bewusst nicht</span> beweist</h2>
+  <ul class="points open">
+    <li><strong>Architektur-Abnahme durch einen Senior-Entwickler</strong> — bewusst nicht vorab bezahlt; sie ist Position 1 des beantragten Budgets</li>
+    <li><strong>CDN-Kostenrechnung unter echter Last</strong> — der Plan steht, die Messung braucht echten Leser-Traffic</li>
+    <li><strong>Premium-Werbe-Preis</strong> — Hypothese, bis ein Kunde sie bestätigt</li>
+    <li><strong>Redaktions-Alltag</strong> — bisher hat eine Person gepflegt; der Test mit Redaktion und Art Direction steht aus</li>
+    <li><strong>Zeit für den kreativen Erstentwurf</strong> — gemessen ist die Übertragung fertiger Artikel, nicht das Gestalten von der leeren Seite</li>
+  </ul>
+  <p class="small">Zwei unabhängige technische Reviews (eines davon ohne Zugriff auf unsere Doku) kamen auf dieselben offenen Punkte wie wir selbst. Es gibt keine blinden Flecken — nur bewusst offene Posten mit Plan.</p>
+</section>
+
+<!-- 11 · Bus-Faktor -->
+<section class="slide">
+  <div class="eyebrow">Die Frage, die ihr stellen müsst</div>
+  <h2>„Und wenn Tim ausfällt?"</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Warum das beherrschbar ist</h3>
+      <ul class="points good">
+        <li><strong>Alles dokumentiert:</strong> jede Entscheidung, jedes Schema, jede Lehre — ein neuer Entwickler findet sich in Tagen zurecht, nicht Monaten</li>
+        <li><strong>Managed Services:</strong> Betrieb, Verfügbarkeit und Sicherheit der Infrastruktur tragen die Anbieter — niemand bei uns patcht nachts Server</li>
+        <li><strong>Quartals-statisches Produkt:</strong> zwischen den Ausgaben ändert sich nichts — die ausfallärmste Form einer Web-App überhaupt</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="kicker-teal">Und was wir zusätzlich einpreisen</h3>
+      <p>Der Senior-Entwickler wird nicht nur für den Architektur-Start gebucht, sondern mit <strong>laufenden Reviews und einem definierten Notfall-Kontakt</strong> — als feste Position im Betriebsmodell, nicht als Gefallen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · Weg zur Produktion -->
+<section class="slide">
+  <div class="eyebrow">Der Weg zur Produktion</div>
+  <h2>Neues Projekt heißt <span class="kicker-teal">nicht bei null.</span></h2>
+  <div class="cols">
+    <div class="card">
+      <h3 class="kicker-green">~80 % ziehen um</h3>
+      <p>Die eigentliche Substanz ist fertig und erprobt: das komplette Inhalts-Schema (alle Bausteine), die Reader-Komponenten, die Redaktions-Werkzeuge (Hotspot- und Geometrie-Editor), die Inhalte selbst — und alle Lehren aus den Messungen.</p>
+    </div>
+    <div class="card">
+      <h3 class="kicker-teal">~20 % baut der Profi neu</h3>
+      <p>Die dünne App-Hülle — Routing, Caching, Offline-System, Bild-Auslieferung — setzt der Senior-Entwickler sauber auf, statt Pilot-Provisorien nachträglich umzubauen. Das ist bewusst so geplant: Der Pilot durfte Abkürzungen nehmen, die Produktion nicht.</p>
+    </div>
+  </div>
+  <ul class="points">
+    <li>Reihenfolge: Architektur-Setup mit Senior-Dev (1–2 Tage) → Hülle bauen → Inhalte &amp; Bausteine portieren → erste echte Ausgabe parallel zum Heft</li>
+    <li>Design-Pass mit Julian gehört fest in diesen Weg — die Technik ist dafür vorbereitet</li>
+  </ul>
+</section>
+
+<!-- 13 · Der Ask -->
+<section class="slide">
+  <div class="eyebrow">Was wir von euch brauchen</div>
+  <h2>Drei Dinge.</h2>
+  <ol class="ask">
+    <li><strong>Budget-Freigabe für die Produktionsphase</strong>
+      <span class="sub">Position 1: Senior-Entwickler für Architektur-Abnahme + laufende Reviews. Dazu Infrastruktur (~1.000 €/Jahr) und Tims Projektzeit.</span></li>
+    <li><strong>Zwei Zahlen aus eurem Haus</strong>
+      <span class="sub">Die Ist-Kosten des heutigen Systems (Button Publish, GZD, Store-Konten) und die echten Leserzahlen inkl. iOS-Anteil. Damit wird aus dieser Vorlage ein vollständiger Business Case — die Messwerte auf unserer Seite liegen ja vor.</span></li>
+    <li><strong>Julian offiziell an Bord</strong>
+      <span class="sub">Der Design-Pass über alle vier Magazine ist sein Feld — je früher, desto besser für das Ergebnis.</span></li>
+  </ol>
+</section>
+
+<!-- 14 · Schluss -->
+<section class="slide">
+  <div class="eyebrow">41 Publishing · Magazin-PWA</div>
+  <h1>Vier Magazine.<br>Eine Plattform.</h1>
+  <p class="lead">Der Pilot hat die Risiken getestet, die Zahlen gemessen und die Substanz gebaut. Die Entscheidung, daraus ein Produkt zu machen, liegt jetzt bei euch.</p>
+  <p class="small">Live-Demo jederzeit: <strong>41-magazin.vercel.app</strong> · Alle Mess-Protokolle und Reviews liegen dokumentiert vor.</p>
+</section>
+
+<div class="footer">
+  <span>41 Publishing · Magazin-PWA · Entscheidungsvorlage</span>
+  <span class="nav-hint"><span id="counter">1</span> / <span id="total">14</span> · ← → blättern</span>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let idx = 0;
+  document.getElementById('total').textContent = slides.length;
+  function show(i){
+    idx = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, n) => s.classList.toggle('active', n === idx));
+    document.getElementById('counter').textContent = idx + 1;
+    document.getElementById('progress').style.width = ((idx + 1) / slides.length * 100) + '%';
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+  document.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    show(idx + 1);
+  });
+  show(0);
+</script>
+</body>
+</html>

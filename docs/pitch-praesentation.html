@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unsere Magazin-App, selbst gebaut</title>
+<style>
+  :root{
+    --bg:#0c0c0d; --panel:#151517; --ink:#f2f2f3; --muted:#9a9aa2; --line:#2a2a2e;
+    --teal:#1f9e8c; --green:#3ecf8e; --amber:#ffb84d;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{height:100%}
+  body{background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; overflow:hidden}
+  .slide{display:none; height:100vh; padding:5vh 8vw 10vh; flex-direction:column; justify-content:center; overflow-y:auto}
+  .slide.active{display:flex}
+  .eyebrow{font-size:13px; letter-spacing:.25em; text-transform:uppercase; color:var(--muted); margin-bottom:20px}
+  h1{font-size:clamp(36px,5.2vw,64px); line-height:1.08; font-weight:800; margin-bottom:24px}
+  h2{font-size:clamp(28px,3.8vw,46px); line-height:1.12; font-weight:800; margin-bottom:22px}
+  p.lead{font-size:clamp(17px,1.8vw,23px); color:var(--muted); line-height:1.55; max-width:56ch}
+  strong{color:var(--ink)}
+  .kicker-teal{color:var(--teal)} .kicker-green{color:var(--green)}
+  ul.points{list-style:none; margin-top:20px; font-size:clamp(16px,1.7vw,22px); line-height:1.5; max-width:62ch}
+  ul.points li{padding:13px 0 13px 34px; position:relative; border-bottom:1px solid var(--line); color:#d9d9de}
+  ul.points li:last-child{border-bottom:none}
+  ul.points li::before{content:"—"; position:absolute; left:0; color:var(--teal)}
+  ul.points.good li::before{content:"✓"; color:var(--green)}
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:14px}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:24px 26px; margin-top:16px}
+  .card h3{font-size:clamp(17px,1.8vw,22px); margin-bottom:10px}
+  .card p{font-size:clamp(14.5px,1.45vw,18px); color:var(--muted); line-height:1.55}
+  .small{font-size:clamp(12.5px,1.15vw,15px); color:var(--muted); margin-top:20px; line-height:1.5}
+  .footer{position:fixed; bottom:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; padding:14px 8vw; font-size:12px; color:var(--muted); border-top:1px solid var(--line); background:rgba(12,12,13,.92); backdrop-filter:blur(6px); z-index:5}
+  .progress{position:fixed; top:0; left:0; height:3px; background:var(--teal); transition:width .25s ease; z-index:5}
+  .zutat{counter-reset:none; list-style:none; margin-top:10px; max-width:70ch}
+  .zutat li{position:relative; padding:16px 0 16px 58px; border-bottom:1px solid var(--line); font-size:clamp(16px,1.65vw,21px); line-height:1.45; color:#d9d9de}
+  .zutat li:last-child{border-bottom:none}
+  .zutat li .ico{position:absolute; left:0; top:14px; width:40px; height:40px; border-radius:50%; background:var(--panel); border:1px solid var(--teal); color:var(--teal); display:flex; align-items:center; justify-content:center; font-size:19px}
+  .zutat li .sub{display:block; font-size:clamp(13.5px,1.3vw,16.5px); color:var(--muted); margin-top:5px; line-height:1.5}
+  @media (max-width:760px){ .cols{grid-template-columns:1fr} .slide{justify-content:flex-start; padding-top:7vh} }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- 1 · Titel -->
+<section class="slide active">
+  <div class="eyebrow">41 Publishing · Juli 2026</div>
+  <h1>Was wäre, wenn wir unsere Magazin-App<br><span class="kicker-teal">selbst bauen?</span></h1>
+  <p class="lead">Ein Experiment, nebenbei entstanden — und die Demo, die ihr gerade gesehen habt.</p>
+  <p class="small">Läuft jetzt, auch auf eurem Handy: <strong>41-magazin.vercel.app</strong></p>
+</section>
+
+<!-- 2 · Das lief wirklich -->
+<section class="slide">
+  <div class="eyebrow">Zur Einordnung</div>
+  <h2>Das war keine Skizze.<br><span class="kicker-teal">Das läuft.</span></h2>
+  <ul class="points good">
+    <li>Vier echte Artikel aus E-MTB #042 — komplett drin, mit allen Fotos</li>
+    <li>Gepflegt im Browser: Text rein, Fotos rein, fertig — <strong>ohne InDesign, ohne externe Dienstleister</strong></li>
+    <li>Ein fertiger Heft-Artikel ist in <strong>etwa einer halben Stunde</strong> übertragen (ausprobiert, nicht geraten)</li>
+    <li>Deutsch und Englisch — ein Schalter, eine Pflege</li>
+  </ul>
+</section>
+
+<!-- 3 · Was möglich wird -->
+<section class="slide">
+  <div class="eyebrow">Die eigentliche Chance</div>
+  <h2>Inhalte, die das Heft<br><span class="kicker-teal">nicht kann.</span></h2>
+  <ul class="points">
+    <li><strong>Bikes zum Antippen:</strong> Details und Geometrie direkt am Foto erkunden</li>
+    <li><strong>Tabellen, die der Leser selbst sortiert</strong> — welcher Motor ist der leichteste?</li>
+    <li><strong>Ausgabe aufs Handy speichern und offline lesen</strong> — wie gewohnt, nur ohne App Store</li>
+    <li><strong>Sofort veröffentlichen, sofort korrigieren</strong> — kein Warten auf Freigaben, kein Hersteller dazwischen</li>
+  </ul>
+</section>
+
+<!-- 4 · Werbung -->
+<section class="slide">
+  <div class="eyebrow">Und die Anzeigen-Seite</div>
+  <h2>Werbung kann mehr werden<br>als eine Seite.</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Alles wie heute</h3>
+      <p>Ganze Anzeigen-Seiten, der Kunde liefert sein Motiv, wir legen die Links drauf. Funktioniert in der App genauso wie im Heft — der Verkauf muss nichts umlernen.</p>
+    </div>
+    <div class="card">
+      <h3 class="kicker-teal">Neu dazu</h3>
+      <p>Anzeigen mit Bewegung und Interaktion — ihr habt die Specialized-Seite gesehen. Das gibt es weder im Heft noch in der alten App. Für ein, zwei Top-Kunden pro Ausgabe: <strong>ein Produkt, das man teurer verkaufen kann.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Was es bräuchte -->
+<section class="slide">
+  <div class="eyebrow">Ehrlich gesagt</div>
+  <h2>Was es bräuchte,<br>um das <span class="kicker-teal">echt</span> zu machen</h2>
+  <ol class="zutat">
+    <li><span class="ico">⚙</span><strong>Einen erfahrenen Entwickler an der Seite</strong>
+      <span class="sub">Nicht zum Neu-Bauen — der Unterbau steht. Sondern um das Grundgerüst sauber und zukunftssicher aufzusetzen und im Notfall erreichbar zu sein. Vielleicht kennt ihr jemanden — oder wir fragen bei unserer Web-Agentur an.</span></li>
+    <li><span class="ico">✎</span><strong>Julian</strong>
+      <span class="sub">Die App soll aussehen wie unsere Magazine. Das ist sein Feld — je früher er draufschaut, desto besser.</span></li>
+    <li><span class="ico">◷</span><strong>Etwas Zeit</strong>
+      <span class="sub">Die Bausteine sind fertig. Eine Ausgabe zu übertragen ist Fleißarbeit, kein Projekt — das ginge nebenher, Ausgabe für Ausgabe.</span></li>
+  </ol>
+  <p class="small">Was es <strong>nicht</strong> bräuchte: eigene Server, teure Software, eine Agentur, die alles baut. Die laufenden Kosten sind überschaubar.</p>
+</section>
+
+<!-- 6 · Schluss -->
+<section class="slide">
+  <div class="eyebrow">41 Publishing</div>
+  <h1>Der Unterbau <span class="kicker-green">steht.</span></h1>
+  <p class="lead">Wenn ihr das spannend findet: Klickt euch selbst durch, zeigt es weiter, holt euch eine zweite Meinung. Die Demo erklärt sich von allein.</p>
+  <p class="small"><strong>41-magazin.vercel.app</strong> · Fragen an Tim — alle technischen Details und Messungen liegen dokumentiert vor.</p>
+</section>
+
+<div class="footer">
+  <span>41 Publishing · Magazin-App</span>
+  <span class="nav-hint"><span id="counter">1</span> / <span id="total">6</span> · ← → blättern</span>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let idx = 0;
+  document.getElementById('total').textContent = slides.length;
+  function show(i){
+    idx = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, n) => s.classList.toggle('active', n === idx));
+    document.getElementById('counter').textContent = idx + 1;
+    document.getElementById('progress').style.width = ((idx + 1) / slides.length * 100) + '%';
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(idx + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(idx - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+  document.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    show(idx + 1);
+  });
+  show(0);
+</script>
+</body>
+</html>

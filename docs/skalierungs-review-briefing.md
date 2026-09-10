@@ -1,7 +1,7 @@
 # Briefing: Unabhängige Skalierbarkeits-Einschätzung der Magazin-PWA
 
 > Begleittext zur Codebase. Gedacht als neutrale Vorlage für eine unabhängige
-> (KI-)Code-Review mit Fokus **Skalierbarkeit Pilot → Produktion**.
+> Code-Review mit Fokus **Skalierbarkeit Pilot → Produktion**.
 
 ## Worum es geht
 
@@ -35,11 +35,11 @@ ehrliche Einschätzung der Skalierbarkeit** dieser Codebase.
 
 ## Wohin es skalieren soll (Produktion)
 
-- **4 Magazine**, je **[Ausgaben pro Jahr — Tim: einsetzen]** Ausgaben.
+- **4 Magazine**, je 3-4 Ausgaben.
 - Pro Ausgabe real gemessen: **~33 Inhalts-Panels** (~24 Artikel + ~9 Anzeigen) und
   **~474 Bilder** (Hochauflösungs-Fotos, viele full-bleed).
 - Durchgängig **DE + EN**.
-- Leserschaft Größenordnung **[Tim: echte Zahl einsetzen]** pro Ausgabe.
+- Leserschaft Größenordnung **ca. 20.000-35.000 Leser** pro Ausgabe.
 - **Offline-fähig als PWA**, auch auf iOS (Lesen ohne Verbindung).
 
 ## Die Frage an dich

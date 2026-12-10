@@ -1,15 +1,14 @@
 import type {Mag} from './data'
 
 // Demo-Fließtext der Artikelseite (/titelseite/artikel). Alles PLATZHALTER: Der Text ist pro
-// Magazin geschrieben, nicht pro Geschichte, und die Zahlen im Faktenkasten sind Beispielwerte.
+// Magazin geschrieben, nicht pro Geschichte.
 export type ArtikelCopy = {
   author: string
   lead: string
   paras: string[]
-  h2: string
+  /** vier Kapitel-Überschriften, eine je Absatz → Inhaltsverzeichnis */
+  chapters: [string, string, string, string]
   quote: string
-  factsTitle: string
-  facts: [string, string][]
 }
 
 export const ARTIKEL: Record<Mag['slug'], ArtikelCopy> = {
@@ -22,10 +21,8 @@ export const ARTIKEL: Record<Mag['slug'], ArtikelCopy> = {
       'Nach zwei Wochen ist das Bild erstaunlich klar. Reduktion funktioniert, solange sie konsequent gedacht ist. Sobald ein Detail fehlt, das man täglich braucht, kippt das Konzept von elegant zu anstrengend. Die Grenze verläuft schmaler, als es das Marketing verspricht.',
       'Am Ende steht keine Kaufempfehlung für alle, sondern eine ziemlich genaue Beschreibung der Menschen, für die das hier die beste Lösung ist. Wer sich darin wiederfindet, wird sehr glücklich. Alle anderen sparen sich Geld und Nerven.',
     ],
-    h2: 'Was im Alltag wirklich zählt',
+    chapters: ['Die Stadt als Teststrecke', 'So haben wir getestet', 'Was im Alltag wirklich zählt', 'Fazit'],
     quote: 'Reduktion ist kein Verzicht, solange nichts fehlt, das man jeden Tag braucht.',
-    factsTitle: 'Auf einen Blick',
-    facts: [['Preis', '2.490 €'], ['Gewicht', '16,2 kg'], ['Reichweite', '70 km'], ['Testdauer', '14 Tage']],
   },
   enduro: {
     author: 'ENDURO-Redaktion',
@@ -36,10 +33,8 @@ export const ARTIKEL: Record<Mag['slug'], ArtikelCopy> = {
       'Auffällig ist, wie eng das Feld geworden ist. Wirklich schlechte Bikes gibt es in dieser Klasse nicht mehr. Die Unterschiede liegen im Charakter: Manche Räder verlangen eine aktive Fahrweise und belohnen sie, andere bügeln alles glatt und lassen dich dabei fast vergessen, wie schnell du bist.',
       'Unser Fazit fällt deshalb in zwei Teilen aus. Es gibt einen Testsieger, der die meisten Fahrer am glücklichsten macht. Und es gibt eine Handvoll Spezialisten, die für den richtigen Menschen die bessere Wahl sind.',
     ],
-    h2: 'Eng beieinander, klar verschieden',
+    chapters: ['Papier gegen Trail', 'So haben wir getestet', 'Eng beieinander, klar verschieden', 'Fazit'],
     quote: 'Schlechte Bikes gibt es in dieser Klasse nicht mehr. Die Frage ist, welches zu dir passt.',
-    factsTitle: 'Der Test in Zahlen',
-    facts: [['Bikes im Test', '14'], ['Tester', '6'], ['Tiefenmeter', '38.400'], ['Preisspanne', '4.999 – 11.499 €']],
   },
   emtb: {
     author: 'E-MOUNTAINBIKE-Redaktion',
@@ -50,10 +45,8 @@ export const ARTIKEL: Record<Mag['slug'], ArtikelCopy> = {
       'Am zweiten Tag hat sich der Rhythmus eingestellt. Früh los, lange Pausen, spät ankommen. Das Bike ist dabei weniger Sportgerät als Transportmittel für ein kleines Abenteuer, das vor der Haustür beginnt und trotzdem weit weg führt.',
       'Was bleibt, ist die Erkenntnis, dass es für diese Art von Tour kein Spezialrad braucht. Ein paar Taschen, ein realistischer Plan für den Akku und die Bereitschaft, den Tag nicht durchzutakten, reichen völlig.',
     ],
-    h2: 'Reichweite ist Planungssache',
+    chapters: ['Die Packliste', 'Reichweite ist Planungssache', 'Der zweite Tag', 'Fazit'],
     quote: 'Am Lagerfeuer wird länger über den Akku gesprochen als über die Route.',
-    factsTitle: 'Die Tour in Zahlen',
-    facts: [['Distanz', '96 km'], ['Höhenmeter', '2.350'], ['Akku', '2 × 800 Wh'], ['Gepäck', '9,5 kg']],
   },
   granfondo: {
     author: 'GRAN FONDO-Redaktion',
@@ -64,9 +57,7 @@ export const ARTIKEL: Record<Mag['slug'], ArtikelCopy> = {
       'Im Sattel zeigt sich, wie groß die Unterschiede sind. Reifenfreiheit, Sitzposition und Lenkverhalten prägen den Charakter stärker als das Gewicht. Manche Räder fühlen sich auf Asphalt verloren an, andere werden unruhig, sobald der Untergrund grob wird.',
       'Am Ende des Tages liegen Staub auf den Rahmen und sehr klare Notizen im Block. Die besten Bikes sind nicht die extremsten, sondern die, die ihren Einsatzbereich ehrlich benennen und dort keine Wünsche offen lassen.',
     ],
-    h2: 'Eine Kategorie, viele Antworten',
+    chapters: ['Eine eigene Welt', 'Viele Fragen, viele Räder', 'Im Sattel', 'Fazit'],
     quote: 'Die besten Bikes sind nicht die extremsten, sondern die ehrlichsten.',
-    factsTitle: 'Der Test in Zahlen',
-    facts: [['Bikes im Test', '18'], ['Tester', '5'], ['Testkilometer', '1.240'], ['Reifenbreiten', '35 – 50 mm']],
   },
 }

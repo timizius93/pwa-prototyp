@@ -38,7 +38,7 @@ export function Titelseite({fontVars}: {fontVars: string}) {
         <div className="ts-story" key={`${mag.slug}-${order[0]}`}>
           <div className="ts-over">TITELGESCHICHTE · {active.kick}</div>
           <div className="ts-sache">{active.sache}</div>
-          <h1 className={`ts-punch${active.long ? ' is-long' : ''}`}>{active.punch}</h1>
+          <h1 className={`ts-punch${active.long ? ' is-long' : ''}${active.xl ? ' is-xl' : ''}`}>{active.punch}</h1>
           <div className="ts-meta">
             Von der {mag.name}-Redaktion · {mag.minutes} Min. Lesezeit
           </div>

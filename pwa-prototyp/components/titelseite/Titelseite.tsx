@@ -1,34 +1,19 @@
 'use client'
 
-import {useEffect, useState, type CSSProperties} from 'react'
-import {MAGS, type Mag} from '@/lib/titelseite/data'
+import {useState} from 'react'
+import {TsBar, TsMenu, useTsState} from './chrome'
 
 const START = [0, 1, 2, 3]
 
-function magFromHash(): number {
-  const h = window.location.hash.replace('#', '')
-  const i = MAGS.findIndex((m) => m.slug === h)
-  return i < 0 ? 0 : i
-}
-
 export function Titelseite({fontVars}: {fontVars: string}) {
-  const [magIdx, setMagIdx] = useState(0)
-  const [dark, setDark] = useState(true)
+  const {mag, magIdx, dark, pickMag: setMag, toggleDark, href, vars} = useTsState()
   // order[0] = Titelgeschichte, Rest = Zeilen im Fuß. Klick auf eine Zeile tauscht die Plätze.
   const [order, setOrder] = useState(START)
-
-  useEffect(() => {
-    setMagIdx(magFromHash())
-    if (new URLSearchParams(window.location.search).get('modus') === 'light') setDark(false)
-  }, [])
-
-  const mag: Mag = MAGS[magIdx]
   const active = mag.stories[order[0]]
 
   function pickMag(i: number) {
-    setMagIdx(i)
+    setMag(i)
     setOrder(START)
-    window.history.replaceState(null, '', `#${MAGS[i].slug}`)
   }
 
   function pickStory(pos: number) {
@@ -39,52 +24,14 @@ export function Titelseite({fontVars}: {fontVars: string}) {
     })
   }
 
-  const vars = {
-    '--bg': dark ? mag.bgDark : mag.bgLight,
-    '--fg': dark ? '#FFFFFF' : '#1A1519',
-    '--line': dark ? 'rgba(255,255,255,0.22)' : 'rgba(26,21,25,0.22)',
-    '--acc': mag.acc,
-    '--acc-t': dark ? mag.accDark : mag.accLight,
-    '--acc-bar': mag.accDark,
-    '--logo-w': `${mag.logoW}px`,
-    '--logo-w-m': `${mag.logoWMobile}px`,
-  } as CSSProperties
-
   return (
     <div className={`ts ${fontVars}`} data-mag={mag.slug} data-mode={dark ? 'dark' : 'light'} style={vars}>
-      <div className="ts-bar">
-        <span className="ts-bar__41">
-          41<span className="ts-bar__pub"> PUBLISHING</span>
-        </span>
-        <span className="ts-bar__rule" aria-hidden="true" />
-        <nav className="ts-bar__mags" aria-label="Magazin wechseln">
-          {MAGS.map((m, i) => (
-            <button key={m.slug} type="button" className="ts-bar__mag" aria-pressed={i === magIdx} onClick={() => pickMag(i)}>
-              <span className="ts-bar__full">{m.name}</span>
-              <span className="ts-bar__short">{m.short}</span>
-            </button>
-          ))}
-        </nav>
-        <button type="button" className="ts-bar__mode" onClick={() => setDark((d) => !d)} aria-label={dark ? 'Zum hellen Modus wechseln' : 'Zum dunklen Modus wechseln'}>
-          {dark ? 'HELL' : 'DUNKEL'}
-        </button>
-      </div>
+      <TsBar magIdx={magIdx} dark={dark} pickMag={pickMag} toggleDark={toggleDark} />
 
       <header className="ts-head ts-wrap">
         {/* Logo steht frei auf der Fläche (41-Styleguide: nicht über unruhigen Bildern). */}
         <img key={mag.slug + (dark ? 'n' : 'p')} className="ts-logo" src={dark ? mag.logoNeg : mag.logoPos} alt={mag.name} />
-        <nav className="ts-menu" aria-label="Rubriken">
-          {mag.menu.map((m) => (
-            <span key={m}>{m}</span>
-          ))}
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-3.5-3.5" />
-          </svg>
-        </nav>
-        <svg className="ts-burger" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-          <path d="M3 7h18M3 12h18M3 17h18" />
-        </svg>
+        <TsMenu mag={mag} />
       </header>
 
       <main className="ts-hero">
@@ -95,12 +42,12 @@ export function Titelseite({fontVars}: {fontVars: string}) {
           <div className="ts-meta">
             Von der {mag.name}-Redaktion · {mag.minutes} Min. Lesezeit
           </div>
-          <a className="ts-cta" href="#" onClick={(e) => e.preventDefault()}>
+          <a className="ts-cta" href={href('/titelseite/artikel', order[0])}>
             Jetzt lesen&nbsp;&nbsp;→
           </a>
         </div>
 
-        <div className="ts-photo">
+        <a className="ts-photo" href={href('/titelseite/artikel', order[0])} aria-label={`${active.sache} lesen`}>
           {mag.stories.map((s, i) =>
             s.photo ? (
               <img key={mag.slug + i} src={s.photo.src} alt={s.photo.alt} className={i === order[0] ? 'is-on' : ''} />
@@ -110,7 +57,7 @@ export function Titelseite({fontVars}: {fontVars: string}) {
               </div>
             ),
           )}
-        </div>
+        </a>
       </main>
 
       <section className="ts-foot ts-wrap" aria-label="Außerdem auf dem Titel">

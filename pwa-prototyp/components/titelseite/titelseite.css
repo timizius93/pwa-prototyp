@@ -1,0 +1,155 @@
+/* Titelseiten-Prototyp (/titelseite) — Variante A2: Logo frei als Titelkopf, Foto darunter.
+   Ein Raster für alle vier Magazine; pro Magazin wechseln Logo, Akzent und Überschrift-Schrift. */
+body:has(.ts) { background: #0b0b0c; }
+.page-enter:has(.ts) { animation: none; }
+
+.ts {
+  --pad: max(24px, calc((100vw - 1144px) / 2));
+  --display: var(--ts-d-downtown), Georgia, serif;
+  --p-size: 72px; --p-lh: 0.945; --p-ls: -0.01em; --p-weight: 400; --p-style: normal; --p-case: none;
+  --p-size-long: 44px; --p-lh-long: 1;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--ts-sans), -apple-system, 'Segoe UI', sans-serif;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  overflow-x: hidden;
+}
+.ts *, .ts *::before, .ts *::after { box-sizing: border-box; }
+.ts button { all: unset; box-sizing: border-box; cursor: pointer; font-family: inherit; }
+.ts-wrap { padding-left: var(--pad); padding-right: var(--pad); }
+
+/* Stimme je Magazin */
+.ts[data-mag='enduro'] {
+  --display: var(--ts-d-enduro), 'Arial Narrow', sans-serif;
+  --p-size: 92px; --p-lh: 0.87; --p-ls: 0; --p-weight: 800; --p-style: italic; --p-case: uppercase;
+  --p-size-long: 60px; --p-lh-long: 0.9;
+}
+.ts[data-mag='emtb'] {
+  --display: var(--ts-d-emtb), sans-serif;
+  --p-size: 60px; --p-lh: 0.97; --p-ls: -0.03em; --p-weight: 700;
+  --p-size-long: 44px; --p-lh-long: 1;
+}
+.ts[data-mag='granfondo'] {
+  --display: var(--ts-d-granfondo), Georgia, serif;
+  --p-size: 76px; --p-lh: 0.9; --p-style: italic;
+  --p-size-long: 52px; --p-lh-long: 0.96;
+}
+
+/* 41-Leiste = Magazin-Umschalter */
+.ts-bar {
+  height: 36px;
+  flex: none;
+  padding: 0 var(--pad);
+  background: #0b0b0c;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+.ts-bar__41 { font-weight: 600; letter-spacing: 0.14em; }
+.ts-bar__rule { width: 1px; height: 12px; background: rgba(255, 255, 255, 0.3); flex: none; }
+.ts-bar__mags { display: flex; align-items: center; gap: 22px; flex: 1; min-width: 0; }
+.ts .ts-bar__mag { color: rgba(255, 255, 255, 0.6); padding: 11px 0; transition: color 0.2s ease; }
+.ts .ts-bar__mag:hover { color: #fff; }
+.ts .ts-bar__mag[aria-pressed='true'] { color: var(--acc-bar); }
+.ts-bar__short { display: none; }
+.ts .ts-bar__mode { color: rgba(255, 255, 255, 0.6); padding: 4px 10px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 999px; font-size: 9px; }
+.ts .ts-bar__mode:hover { color: #fff; border-color: #fff; }
+.ts button:focus-visible { outline: 2px solid var(--acc-bar); outline-offset: 4px; }
+
+/* Kopf: Logo frei, Menü rechts */
+.ts-head { position: relative; padding-top: 52px; min-height: 184px; }
+.ts-logo { display: block; width: min(var(--logo-w), 62%); height: auto; animation: ts-in 0.4s ease both; }
+.ts-menu { position: absolute; right: var(--pad); top: 16px; display: flex; align-items: center; gap: 32px; font-size: 13px; line-height: 24px; font-weight: 500; }
+.ts-burger { display: none; }
+
+/* Hero: Geschichte links, Foto läuft rechts aus dem Bild */
+.ts-hero { flex: 1; display: grid; grid-template-columns: 344px minmax(0, 1fr); column-gap: 88px; padding-left: var(--pad); align-items: start; }
+.ts-story { padding-top: 32px; display: flex; flex-direction: column; align-items: flex-start; animation: ts-in 0.45s ease both; }
+.ts-over { font-family: var(--ts-mono), monospace; font-size: 11px; line-height: 16px; letter-spacing: 0.1em; color: var(--acc-t); }
+.ts-sache { margin-top: 16px; font-size: 20px; line-height: 26px; font-weight: 600; }
+.ts-punch {
+  margin: 12px 0 0;
+  font-family: var(--display);
+  font-weight: var(--p-weight);
+  font-style: var(--p-style);
+  text-transform: var(--p-case);
+  font-size: var(--p-size);
+  line-height: var(--p-lh);
+  letter-spacing: var(--p-ls);
+  text-wrap: balance;
+}
+.ts-punch.is-long { font-size: var(--p-size-long); line-height: var(--p-lh-long); }
+.ts-meta { margin-top: 24px; font-size: 13px; line-height: 20px; opacity: 0.72; }
+.ts-cta { margin-top: 24px; font-size: 16px; line-height: 24px; font-weight: 600; color: inherit; text-decoration: none; padding-bottom: 4px; border-bottom: 2px solid var(--acc); }
+
+.ts-photo { position: relative; width: 100%; aspect-ratio: 3 / 2; max-height: max(320px, calc(100dvh - 380px)); overflow: hidden; background: color-mix(in srgb, var(--fg) 8%, var(--bg)); }
+.ts-photo > img, .ts-photo__ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease; }
+.ts-photo > .is-on { opacity: 1; }
+.ts-photo__ph { display: flex; align-items: center; justify-content: center; font-family: var(--ts-mono), monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc-t); background: color-mix(in srgb, var(--acc) 14%, var(--bg)); }
+
+/* Fuß: weitere Titelzeilen, Klick tauscht mit der Titelgeschichte */
+.ts-foot { margin-top: 30px; padding-bottom: 28px; display: grid; grid-template-columns: 342fr 232fr 232fr 232fr; column-gap: 30px; position: relative; }
+.ts-foot::before { content: ''; position: absolute; left: var(--pad); right: var(--pad); top: 0; height: 1px; background: var(--line); }
+.ts .ts-foot > * { padding-top: 28px; align-self: start; }
+.ts-foot__label { font-family: var(--ts-mono), monospace; font-size: 11px; line-height: 18px; letter-spacing: 0.1em; opacity: 0.72; }
+.ts .ts-line { display: block; min-height: 44px; transition: transform 0.25s ease; animation: ts-in 0.4s ease both; }
+.ts .ts-line:hover { transform: translateY(-3px); }
+.ts-line__kick { display: block; font-family: var(--ts-mono), monospace; font-size: 11px; line-height: 16px; letter-spacing: 0.08em; color: var(--acc-t); }
+.ts-line__no { margin-right: 12px; }
+.ts-line__title { display: block; margin-top: 8px; font-size: 18px; line-height: 24px; font-weight: 500; }
+.ts-line:hover .ts-line__title { text-decoration: underline; text-decoration-color: var(--acc); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+@keyframes ts-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* Tablet: schmalere Textspalte */
+@media (max-width: 1100px) {
+  .ts-hero { grid-template-columns: 300px minmax(0, 1fr); column-gap: 40px; }
+  .ts-menu { gap: 20px; }
+  .ts[data-mag] { --p-size: calc(var(--p-size-long) * 1.25); }
+}
+
+/* Mobil: alles untereinander, Foto randlos */
+@media (max-width: 820px) {
+  .ts { --pad: 20px; }
+  .ts[data-mag='downtown'] { --p-size: 44px; --p-lh: 1; --p-size-long: 34px; }
+  .ts[data-mag='enduro'] { --p-size: 56px; --p-lh: 0.9; --p-size-long: 44px; }
+  .ts[data-mag='emtb'] { --p-size: 40px; --p-lh: 1; --p-size-long: 32px; }
+  .ts[data-mag='granfondo'] { --p-size: 48px; --p-lh: 0.96; --p-size-long: 38px; }
+  .ts-bar { gap: 12px; letter-spacing: 0.06em; }
+  .ts .ts-bar__mode { width: 22px; height: 22px; padding: 0; flex: none; font-size: 0; border-radius: 50%; background: linear-gradient(90deg, #fff 50%, transparent 50%); border-color: #fff; }
+  .ts-bar__mags { gap: 12px; overflow-x: auto; scrollbar-width: none; }
+  .ts-bar__pub, .ts-bar__rule, .ts-bar__full { display: none; }
+  .ts-bar__short { display: inline; }
+  .ts-menu { display: none; }
+  .ts-burger { display: block; position: absolute; right: 20px; top: 10px; }
+  .ts-head { padding-top: 38px; min-height: 0; padding-bottom: 18px; }
+  .ts-logo { width: min(var(--logo-w-m), 100%); }
+  .ts-hero { display: flex; flex-direction: column-reverse; padding-left: 0; flex: none; }
+  .ts-photo { max-height: none; }
+  .ts-story { padding: 24px 20px 0; }
+  .ts-over { font-size: 10px; line-height: 14px; }
+  .ts-sache { margin-top: 10px; font-size: 17px; line-height: 22px; }
+  .ts-punch { margin-top: 8px; }
+  .ts-meta { margin-top: 14px; font-size: 12px; line-height: 18px; }
+  .ts-cta { display: none; }
+  .ts-foot { margin-top: 20px; display: block; padding-bottom: 24px; }
+  .ts-foot::before, .ts-foot__label { display: none; }
+  .ts .ts-foot > .ts-line { display: flex; gap: 16px; width: 100%; padding: 14px 0; border-top: 1px solid var(--line); }
+  .ts-line__kick { line-height: 20px; flex: none; }
+  .ts-line__no { margin-right: 0; }
+  .ts-line__rub { display: none; }
+  .ts-line__title { margin-top: 0; font-size: 15px; line-height: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts, .ts-photo > img, .ts-photo__ph, .ts .ts-line { transition: none; }
+  .ts-story, .ts-logo, .ts .ts-line { animation: none; }
+}
